@@ -4,20 +4,23 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#21133f" />
-  <meta name="description" content="An animated New Year 2027 friendship surprise website — made for Naina and customizable for any bestie." />
+  <meta name="description" content="Naina's Friendship Wonderland 2027 — an animated Hinglish New Year friendship surprise made with love, teddy hugs, stories, wishes, and memories." />
+  <meta property="og:title" content="For Naina · Friendship Wonderland 2027" />
+  <meta property="og:description" content="Ek chhota sa pyaara sa New Year 2027 surprise — made with love, sparkles, and memories!" />
+  <meta property="og:image" content="teddy.jpg" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%232c194f'/%3E%3Cpath d='M32 50C17 39 10 29 10 21c0-6 5-11 11-11 4.5 0 8.5 2.6 11 6.5C34.5 12.6 38.5 10 43 10c6 0 11 5 11 11 0 8-7 18-22 29z' fill='%23ff9ecb'/%3E%3C/svg%3E" />
-  <title>For Naina · New Year 2027</title>
+  <title>For Naina · Friendship Wonderland 2027</title>
   <style>
     :root {
       --ink: #fff9ff;
-      --muted: #dcd0ee;
+      --muted: #ded2f0;
       --pink: #ff9ecb;
       --pink-deep: #ff6eae;
       --lavender: #c9a9ff;
       --gold: #ffe4a1;
       --glass: rgba(255,255,255,.105);
-      --glass-border: rgba(255,255,255,.21);
-      --shadow: 0 22px 70px rgba(8, 4, 24, .42);
+      --glass-border: rgba(255,255,255,.22);
+      --shadow: 0 24px 72px rgba(8, 4, 24, .44);
       --ease-spring: cubic-bezier(.22, 1.28, .36, 1);
       --ease-smooth: cubic-bezier(.22, 1, .36, 1);
     }
@@ -32,18 +35,16 @@
       color: var(--ink);
       font-family: ui-rounded, "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
       background:
-        radial-gradient(circle at 12% 15%, rgba(255,149,197,.30), transparent 30%),
-        radial-gradient(circle at 88% 18%, rgba(159,124,255,.32), transparent 32%),
+        radial-gradient(circle at 12% 15%, rgba(255,149,197,.32), transparent 32%),
+        radial-gradient(circle at 88% 18%, rgba(159,124,255,.32), transparent 34%),
         radial-gradient(circle at 50% 100%, rgba(65,42,130,.72), transparent 50%),
-        linear-gradient(135deg, #140d32 0%, #331f5c 48%, #6c366f 100%);
+        linear-gradient(135deg, #150d30 0%, #36205c 48%, #70356e 100%);
       background-attachment: fixed;
       overflow-x: hidden;
     }
 
     /* Ambient starfield & vignette */
-    body::before, body::after {
-      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
-    }
+    body::before, body::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0; }
     body::before {
       opacity: .72;
       background-image:
@@ -55,16 +56,14 @@
       background-size: 260px 220px;
     }
     @media (prefers-reduced-motion: no-preference) {
-      body::before { animation: twinkle 4.6s ease-in-out infinite alternate; }
+      body::before { animation: twinkle 4.8s ease-in-out infinite alternate; }
     }
-    body::after {
-      background: linear-gradient(180deg, transparent 58%, rgba(14,8,35,.32));
-    }
+    body::after { background: linear-gradient(180deg, transparent 58%, rgba(14,8,35,.32)); }
 
-    /* Soft drifting aurora orbs */
+    /* Drifting aurora orbs */
     .aurora-layer { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
-    .orb { position: absolute; border-radius: 50%; filter: blur(60px); opacity: .36; will-change: transform; }
-    .orb-1 { width: min(55vw, 430px); height: min(55vw, 430px); top: -100px; left: -90px; background: radial-gradient(circle, rgba(255,140,200,.82), transparent 70%); }
+    .orb { position: absolute; border-radius: 50%; filter: blur(62px); opacity: .36; will-change: transform; }
+    .orb-1 { width: min(55vw, 430px); height: min(55vw, 430px); top: -100px; left: -90px; background: radial-gradient(circle, rgba(255,140,200,.84), transparent 70%); }
     .orb-2 { width: min(58vw, 460px); height: min(58vw, 460px); top: 20%; right: -120px; background: radial-gradient(circle, rgba(160,126,255,.8), transparent 70%); }
     .orb-3 { width: min(52vw, 390px); height: min(52vw, 390px); bottom: -110px; left: 22%; background: radial-gradient(circle, rgba(255,222,150,.55), transparent 70%); }
     @media (prefers-reduced-motion: no-preference) {
@@ -73,10 +72,9 @@
       .orb-3 { animation: orbDriftC 19s ease-in-out infinite alternate; }
     }
 
-    /* Fireworks canvas */
     #fxCanvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 15; }
 
-    /* Floating sparkles & shooting stars */
+    /* Sparkles & shooting stars */
     .sparkle-field { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 1; }
     .sparkle { position: absolute; color: rgba(255,255,255,.82); opacity: .62; filter: drop-shadow(0 0 8px rgba(255,220,255,.8)); will-change: transform, opacity; }
     .sparkle:nth-child(1) { left: 7%; top: 22%; font-size: 17px; }
@@ -108,15 +106,10 @@
     }
 
     .shooting-star {
-      position: absolute;
-      width: 118px;
-      height: 2px;
-      border-radius: 999px;
+      position: absolute; width: 118px; height: 2px; border-radius: 999px;
       background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,232,200,.88), #fff);
       filter: drop-shadow(0 0 6px rgba(255,236,184,.9));
-      opacity: 0;
-      transform-origin: right center;
-      pointer-events: none;
+      opacity: 0; transform-origin: right center; pointer-events: none;
     }
     @media (prefers-reduced-motion: no-preference) {
       .shooting-star.s1 { top: 11%; left: 74%; animation: shoot 8.5s linear infinite; animation-delay: 1.2s; }
@@ -140,10 +133,12 @@
       95% { opacity: 0; transform: translate3d(-440px, 275px, 0) rotate(-32deg) scaleX(1.12); }
       100% { opacity: 0; transform: translate3d(-440px, 275px, 0) rotate(-32deg) scaleX(.3); }
     }
-    @keyframes float { 0%, 100% { transform: translateY(0) rotate(-2.5deg); } 50% { transform: translateY(-9px) rotate(3.2deg); } }
-    @keyframes heroFadeUp { from { opacity: 0; transform: translateY(16px) scale(.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes float { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-8px) rotate(2.4deg); } }
+    @keyframes photoFloat { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-7px) scale(1.018); } }
+    @keyframes haloPulse { 0%, 100% { transform: scale(1); opacity: .55; } 50% { transform: scale(1.1); opacity: .88; } }
+    @keyframes heroFadeUp { from { opacity: 0; transform: translateY(15px) scale(.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
     @keyframes goldShimmer { 0% { background-position: -180% center; } 100% { background-position: 180% center; } }
-    @keyframes wiggle { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(7deg); } }
+    @keyframes wiggle { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
     @keyframes jarWiggle {
       0%, 100% { transform: rotate(0deg) scale(1); }
       20% { transform: rotate(-10deg) scale(1.08); }
@@ -151,11 +146,7 @@
       60% { transform: rotate(-6deg) scale(1.04); }
       80% { transform: rotate(4deg) scale(1.02); }
     }
-    @keyframes bearFloat { 0%, 100% { transform: translateY(0) rotate(-1.5deg); } 50% { transform: translateY(-7px) rotate(1.5deg); } }
-    @keyframes bearBlink { 0%, 44%, 48%, 92%, 96%, 100% { transform: scaleY(1); } 46%, 94% { transform: scaleY(.1); } }
-    @keyframes heartBeat { 0%, 100% { transform: scale(1); } 14% { transform: scale(1.17); } 28% { transform: scale(1); } 42% { transform: scale(1.12); } 60% { transform: scale(1); } }
-    @keyframes earWiggleL { 0%, 76%, 100% { transform: rotate(0deg); } 83% { transform: rotate(-9deg); } 91% { transform: rotate(4deg); } }
-    @keyframes earWiggleR { 0%, 76%, 100% { transform: rotate(0deg); } 83% { transform: rotate(9deg); } 91% { transform: rotate(-4deg); } }
+    @keyframes heartBeat { 0%, 100% { transform: scale(1); } 14% { transform: scale(1.16); } 28% { transform: scale(1); } 42% { transform: scale(1.12); } 60% { transform: scale(1); } }
     @keyframes shake {
       0%, 100% { transform: translateX(0); }
       18% { transform: translateX(-9px) rotate(-.8deg); }
@@ -165,8 +156,8 @@
     }
     @keyframes bearCheer {
       0% { transform: translateY(0) scale(1); }
-      30% { transform: translateY(-16px) scale(1.09) rotate(-5deg); }
-      60% { transform: translateY(-5px) scale(1.04) rotate(5deg); }
+      30% { transform: translateY(-14px) scale(1.07) rotate(-4deg); }
+      60% { transform: translateY(-4px) scale(1.04) rotate(4deg); }
       100% { transform: translateY(0) scale(1); }
     }
     @keyframes confettiFall {
@@ -184,48 +175,34 @@
     }
     @keyframes countPop { 0% { transform: scale(1); } 45% { transform: scale(1.36); color: #ffe6a1; } 100% { transform: scale(1); } }
 
-    /* Pause all ambient & continuous motion when user clicks Pause */
     html[data-motion="paused"] *,
     html[data-motion="paused"] *::before,
     html[data-motion="paused"] *::after { animation-play-state: paused !important; }
     html[data-motion="paused"] .shooting-star { opacity: 0 !important; }
 
-    /* Layout & Chrome */
-    .page { position: relative; z-index: 2; width: min(100% - 28px, 780px); margin: 0 auto; padding: 12px 0 40px; }
+    /* Layout & Header */
+    .page { position: relative; z-index: 2; width: min(100% - 28px, 790px); margin: 0 auto; padding: 12px 0 42px; }
     .topline { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin: 2px 2px 10px; }
     .brand { display: flex; align-items: center; gap: 8px; color: #f8eaff; font-size: 11px; letter-spacing: .13em; text-transform: uppercase; font-weight: 800; }
     .brand-mark { width: 28px; height: 28px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.25); border-radius: 10px; background: rgba(255,255,255,.11); font-size: 15px; }
     @media (prefers-reduced-motion: no-preference) { .brand-mark { animation: heartBeat 3.6s ease-in-out infinite; } }
     .topline-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .chip-btn, .year-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      border: 1px solid rgba(255,255,255,.21);
-      background: rgba(255,255,255,.09);
-      color: #f9ecff;
-      padding: 6px 11px;
-      border-radius: 999px;
-      font: inherit;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: .03em;
+      display: inline-flex; align-items: center; gap: 5px;
+      border: 1px solid rgba(255,255,255,.21); background: rgba(255,255,255,.09); color: #f9ecff;
+      padding: 6px 11px; border-radius: 999px; font: inherit; font-size: 11px; font-weight: 700; letter-spacing: .03em;
     }
     .chip-btn { cursor: pointer; transition: background .2s ease, border-color .2s ease, transform .18s var(--ease-spring); }
     .chip-btn:hover { background: rgba(255,255,255,.17); border-color: rgba(255,214,236,.48); transform: translateY(-1px); }
     .year-chip { color: #ffe6f5; letter-spacing: .08em; font-weight: 800; }
+    button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid #ffd4ea; outline-offset: 2px; }
 
-    button:focus-visible, input:focus-visible, textarea:focus-visible {
-      outline: 2px solid #ffd4ea;
-      outline-offset: 2px;
-    }
-
-    /* Hero — compact enough that the entire gate card + Unlock button sit above the fold at 1280x712 */
-    .hero { text-align: center; padding: 0 10px 8px; }
+    /* Hero */
+    .hero { text-align: center; padding: 0 10px 6px; }
     @media (prefers-reduced-motion: no-preference) {
       .hero > * {
         --stagger-time: 0.07s;
-        animation: heroFadeUp .65s var(--ease-smooth) both;
+        animation: heroFadeUp .62s var(--ease-smooth) both;
         animation-delay: calc(var(--sibling-index, 1) * var(--stagger-time));
       }
       @supports (animation-delay: calc(sibling-index() * 0.1s)) {
@@ -233,64 +210,37 @@
       }
     }
     .eyebrow { color: #ffd8ee; text-transform: uppercase; font-size: 10.5px; letter-spacing: .24em; font-weight: 800; }
-    h1 { margin: 5px 0 4px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(34px, 7.2vw, 56px); line-height: .98; letter-spacing: -.04em; text-shadow: 0 7px 34px rgba(255,128,194,.28); }
+    h1 { margin: 4px 0 3px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(32px, 6.8vw, 52px); line-height: 1.0; letter-spacing: -.04em; text-shadow: 0 7px 34px rgba(255,128,194,.30); }
     h1 .year { display: inline-block; color: var(--gold); font-style: italic; margin-left: 6px; }
     @media (prefers-reduced-motion: no-preference) {
       h1 .year {
         background: linear-gradient(105deg, #ffe4a1 20%, #fffaf0 48%, #ffd2e8 68%, #ffe4a1 88%);
         background-size: 240% auto;
-        -webkit-background-clip: text;
-        background-clip: text;
-        -webkit-text-fill-color: transparent;
+        -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
         animation: goldShimmer 5.2s linear infinite;
       }
     }
-    .hero-sub { max-width: 500px; margin: 7px auto 0; color: var(--muted); font-size: 13px; line-height: 1.55; }
-
-    /* Live New Year Countdown Pill */
-    .countdown-wrap { margin: 10px auto 0; display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center; padding: 7px 15px; border-radius: 999px; border: 1px solid rgba(255,228,161,.28); background: rgba(24,13,52,.42); backdrop-filter: blur(12px); font-size: 12px; color: #ffeef8; }
+    .hero-sub { max-width: 520px; margin: 5px auto 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
+    .countdown-wrap { margin: 9px auto 0; display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center; padding: 6px 14px; border-radius: 999px; border: 1px solid rgba(255,228,161,.3); background: rgba(24,13,52,.44); backdrop-filter: blur(12px); font-size: 12px; color: #ffeef8; }
     .countdown-label { text-transform: uppercase; letter-spacing: .1em; font-size: 10px; font-weight: 800; color: #ffe4a1; }
     .countdown-digits { font-variant-numeric: tabular-nums; font-weight: 800; letter-spacing: .04em; color: #fff; }
-    .countdown-digits .sep { color: #ff9ecb; margin: 0 2px; }
-
-    .decor-row { display: flex; justify-content: center; align-items: center; gap: 14px; margin: 8px auto 4px; }
-    .deco { font-size: clamp(22px, 5vw, 30px); display: inline-block; cursor: pointer; filter: drop-shadow(0 6px 10px rgba(0,0,0,.22)); transition: transform .26s var(--ease-spring); user-select: none; }
-    .deco:nth-child(2) { font-size: clamp(28px, 6vw, 36px); }
-    .deco:hover { transform: translateY(-7px) scale(1.22) rotate(9deg); }
-    @media (prefers-reduced-motion: no-preference) {
-      .deco { animation: float 4s ease-in-out infinite; }
-      .deco:nth-child(2) { animation-delay: .45s; }
-      .deco:nth-child(3) { animation-delay: .9s; }
-      .deco:nth-child(4) { animation-delay: 1.3s; }
-    }
 
     /* Glass Cards */
     .glass-card {
-      position: relative;
-      overflow: hidden;
-      border: 1px solid var(--glass-border);
-      border-radius: 26px;
+      position: relative; overflow: hidden; border: 1px solid var(--glass-border); border-radius: 28px;
       background: linear-gradient(145deg, rgba(255,255,255,.155), rgba(255,255,255,.068));
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); box-shadow: var(--shadow);
     }
     .glass-card::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background: linear-gradient(125deg, rgba(255,255,255,.12), transparent 36%, transparent 64%, rgba(255,208,236,.07));
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(125deg, rgba(255,255,255,.13), transparent 36%, transparent 64%, rgba(255,208,236,.07));
     }
 
-    /* Discrete display transition + @starting-style for Gate, Content & Toast */
+    /* Discrete display transition + @starting-style */
     .panel-transition {
-      opacity: 1;
-      translate: 0 0;
-      scale: 1;
+      opacity: 1; translate: 0 0; scale: 1;
       transition: display, opacity ease-out, translate var(--ease-smooth), scale var(--ease-smooth);
-      transition-duration: .46s;
-      transition-behavior: allow-discrete;
+      transition-duration: .44s; transition-behavior: allow-discrete;
     }
     @starting-style { .panel-transition { opacity: 0; translate: 0 20px; scale: .975; } }
     .panel-transition:where([hidden], [data-closing]) { opacity: 0; translate: 0 -14px; scale: .97; }
@@ -301,47 +251,58 @@
       .panel-transition:where([hidden], [data-closing]) { translate: none; scale: none; }
     }
 
-    /* Gate Card & Interactive Teddy Bear */
-    .gate-card { max-width: 490px; margin: 4px auto 0; padding: 16px clamp(18px, 4.5vw, 32px) 18px; text-align: center; }
-    .gate-card.shake { animation: shake .45s ease both; }
-    .bear {
-      width: 82px; height: 82px; margin: 0 auto 4px; position: relative; display: grid; place-items: center;
-      cursor: pointer; border: 0; background: transparent; padding: 0;
-      transition: transform .3s var(--ease-spring);
+    /* Step Cards (welcome, noPage, ended, lock) */
+    .step-card { max-width: 520px; margin: 10px auto 0; padding: 20px clamp(18px, 4.5vw, 34px) 22px; text-align: center; }
+    .step-card.shake { animation: shake .45s ease both; }
+    .teddy-frame-btn {
+      position: relative; width: 148px; height: 148px; margin: 2px auto 12px; padding: 0;
+      border: 0; background: transparent; cursor: pointer; display: grid; place-items: center;
+      transition: transform .28s var(--ease-spring);
     }
-    .bear.alert { transform: translateY(-4px) scale(1.06) rotate(-4deg); }
-    .bear.cheer { animation: bearCheer .65s var(--ease-spring) both; }
+    .teddy-frame-btn.is-small { width: 118px; height: 118px; margin-bottom: 8px; }
+    .teddy-frame-btn::before {
+      content: ""; position: absolute; inset: -10px; border-radius: 34%;
+      background: radial-gradient(circle, rgba(255,158,203,.58), rgba(255,228,161,.26) 55%, transparent 74%);
+      filter: blur(12px); pointer-events: none; z-index: 0;
+    }
     @media (prefers-reduced-motion: no-preference) {
-      .bear { animation: bearFloat 3.6s ease-in-out infinite; }
-      .bear-eye { transform-box: fill-box; transform-origin: center; animation: bearBlink 4.8s ease-in-out infinite; }
-      .bear-heart { transform-box: fill-box; transform-origin: center; animation: heartBeat 2s ease-in-out infinite; }
-      .bear-ear-l { transform-box: fill-box; transform-origin: 70% 80%; animation: earWiggleL 5.4s ease-in-out infinite; }
-      .bear-ear-r { transform-box: fill-box; transform-origin: 30% 80%; animation: earWiggleR 5.4s ease-in-out infinite; }
+      .teddy-frame-btn { animation: photoFloat 4s ease-in-out infinite; }
+      .teddy-frame-btn::before { animation: haloPulse 3.4s ease-in-out infinite; }
     }
-    .bear svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 10px 14px rgba(0,0,0,.22)); }
+    .teddy-frame-btn.cheer { animation: bearCheer .65s var(--ease-spring) both; }
+    .teddy-frame-btn.alert { transform: scale(1.05) rotate(-3deg); }
+    .teddy-frame-btn.sad { filter: saturate(.82) brightness(.95); }
+    .teddy-img {
+      position: relative; z-index: 1; width: 100%; height: 100%; object-fit: cover; object-position: center 42%;
+      border-radius: 28%; border: 3px solid rgba(255,226,240,.78);
+      box-shadow: 0 14px 32px rgba(20, 6, 36, .48), 0 0 0 4px rgba(255,158,203,.20);
+      background: #f6c9dc;
+    }
 
-    .gate-card h2, .question-card h2 { font-family: Georgia, serif; font-size: 25px; margin: 2px 0 5px; position: relative; }
-    .gate-card p, .question-card p { color: var(--muted); line-height: 1.55; font-size: 13px; margin: 0 auto 12px; max-width: 400px; position: relative; }
+    .pill { display: inline-block; background: rgba(255,211,231,.15); border: 1px solid rgba(255,211,231,.28); color: #ffdced; border-radius: 999px; padding: 6px 12px; font-size: 10.5px; text-transform: uppercase; letter-spacing: .12em; font-weight: 800; position: relative; }
+    .pill-gold { background: rgba(255,228,161,.15); border-color: rgba(255,228,161,.32); color: #ffe7a9; }
+
+    .step-question { font-family: Georgia, serif; font-size: clamp(23px, 4.6vw, 31px); line-height: 1.22; font-weight: 800; margin: 8px 0 8px; color: #fff; position: relative; }
+    .step-card p { color: var(--muted); line-height: 1.55; font-size: 13.5px; margin: 0 auto 14px; max-width: 420px; position: relative; }
+
     .date-label { display: block; text-align: left; margin: 0 0 6px 3px; color: #ffe9f6; font-weight: 750; font-size: 11px; letter-spacing: .05em; position: relative; }
     .date-input, .answer-input, .field-input {
-      width: 100%; border: 1px solid rgba(255,255,255,.24); outline: none; border-radius: 14px;
-      background: rgba(20,12,49,.38); color: white; padding: 12px 15px; font: inherit; font-size: 15px;
+      width: 100%; border: 1px solid rgba(255,255,255,.26); outline: none; border-radius: 14px;
+      background: rgba(20,12,49,.40); color: white; padding: 13px 15px; font: inherit; font-size: 16px;
       position: relative; transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
     }
-    .date-input::placeholder, .answer-input::placeholder, .field-input::placeholder { color: rgba(255,255,255,.5); }
-    .date-input:focus, .answer-input:focus, .field-input:focus { border-color: #ffb9db; box-shadow: 0 0 0 4px rgba(255,158,203,.15); background: rgba(20,12,49,.56); }
+    .date-input { text-align: center; font-weight: 700; letter-spacing: .08em; }
+    .date-input::placeholder, .answer-input::placeholder, .field-input::placeholder { color: rgba(255,255,255,.5); font-weight: 400; letter-spacing: normal; }
+    .date-input:focus, .answer-input:focus, .field-input:focus { border-color: #ffb9db; box-shadow: 0 0 0 4px rgba(255,158,203,.16); background: rgba(20,12,49,.58); }
 
-    /* Buttons with subtle sheen */
-    .primary-btn, .secondary-btn, .text-btn, .icon-btn {
+    /* Buttons */
+    .primary-btn, .secondary-btn, .text-btn, .icon-btn, .choice-btn {
       border: 0; cursor: pointer; font: inherit; font-weight: 800; position: relative; overflow: hidden;
-      transition: transform .22s var(--ease-spring), filter .2s ease, background .2s ease, box-shadow .2s ease;
+      transition: transform .22s var(--ease-spring), filter .2s ease, background .2s ease, box-shadow .2s ease, border-color .2s ease;
     }
     .primary-btn {
-      color: #4e2449;
-      background: linear-gradient(100deg, #ffd4e8, #ffe6ad);
-      border-radius: 14px;
-      padding: 12px 18px;
-      box-shadow: 0 9px 24px rgba(255,151,195,.22);
+      color: #4a1e44; background: linear-gradient(100deg, #ffd4e8, #ffe6ad); border-radius: 999px;
+      padding: 13px 24px; box-shadow: 0 10px 26px rgba(255,151,195,.26); font-size: 14.5px;
     }
     .primary-btn::after {
       content: ""; position: absolute; inset: 0;
@@ -349,21 +310,21 @@
       transform: translateX(-115%); transition: transform .65s var(--ease-smooth); pointer-events: none;
     }
     .primary-btn:hover::after { transform: translateX(115%); }
-    .primary-btn:hover, .secondary-btn:hover { transform: translateY(-2px); filter: brightness(1.04); }
-    .primary-btn:hover { box-shadow: 0 12px 28px rgba(255,151,195,.34); }
-    .primary-btn:active, .secondary-btn:active { transform: translateY(0) scale(.97); }
-    .gate-card .primary-btn { width: 100%; margin-top: 10px; }
-    .secondary-btn { color: #fff2fb; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.21); border-radius: 14px; padding: 12px 15px; }
-    .hint { font-size: 11px !important; margin: 8px 0 0 !important; color: rgba(242,226,255,.76) !important; }
+    .primary-btn:hover, .secondary-btn:hover, .choice-btn:hover { transform: translateY(-2px); filter: brightness(1.05); }
+    .primary-btn:active, .secondary-btn:active, .choice-btn:active { transform: translateY(0) scale(.97); }
+    .secondary-btn { color: #fff2fb; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.22); border-radius: 999px; padding: 13px 22px; font-size: 14px; }
+    .actions { display: flex; gap: 11px; justify-content: center; flex-wrap: wrap; margin-top: 12px; position: relative; }
+    .actions.full .primary-btn { width: 100%; }
+    .hint { font-size: 11.5px !important; margin: 9px 0 0 !important; color: rgba(242,226,255,.78) !important; }
     .error { min-height: 18px; color: #ffd1d9; font-size: 12px; margin: 7px 0 0; font-weight: 700; position: relative; }
-    .sky-tip { margin: 10px 0 0; font-size: 11px; color: rgba(242,226,255,.65); text-align: center; }
+    .sky-tip { margin: 8px 0 0 !important; font-size: 11px !important; color: rgba(242,226,255,.65) !important; }
 
     /* Unlocked Wonderland */
     @media (prefers-reduced-motion: no-preference) {
       .content:not([hidden]) > .glass-card,
       .content:not([hidden]) > .fun-grid {
-        --stagger-time: 0.09s;
-        animation: heroFadeUp .62s var(--ease-smooth) both;
+        --stagger-time: 0.08s;
+        animation: heroFadeUp .6s var(--ease-smooth) both;
         animation-delay: calc(var(--sibling-index, 1) * var(--stagger-time));
       }
       @supports (animation-delay: calc(sibling-index() * 0.1s)) {
@@ -371,25 +332,78 @@
         .content:not([hidden]) > .fun-grid { animation-delay: calc(sibling-index() * var(--stagger-time)); }
       }
     }
-    .welcome-strip { text-align: center; padding: 18px 16px 16px; margin: 0 auto 16px; }
-    .welcome-strip .tiny { color: #ffdaef; text-transform: uppercase; letter-spacing: .19em; font-size: 10px; font-weight: 800; position: relative; }
-    .welcome-strip h2 { font-family: Georgia, serif; font-size: clamp(25px, 5.6vw, 36px); margin: 5px 0 6px; position: relative; }
-    .welcome-strip p { color: var(--muted); margin: 0; font-size: 13px; position: relative; }
-    .stats { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin: 13px 0 0; position: relative; }
-    .stat { padding: 7px 12px; border-radius: 999px; color: #ffeaf6; font-size: 12px; border: 1px solid rgba(255,255,255,.17); background: rgba(255,255,255,.08); }
+
+    .welcome-strip { padding: 18px 20px 16px; margin: 8px auto 16px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; justify-content: center; text-align: center; }
+    .welcome-strip .teddy-mini { width: 78px; height: 78px; flex: 0 0 auto; border-radius: 26%; object-fit: cover; object-position: center 42%; border: 2.5px solid rgba(255,222,238,.8); box-shadow: 0 10px 24px rgba(18,5,34,.4); cursor: pointer; transition: transform .25s var(--ease-spring); }
+    .welcome-strip .teddy-mini:hover { transform: scale(1.08) rotate(-4deg); }
+    .welcome-copy { flex: 1 1 280px; position: relative; }
+    .welcome-copy .tiny { color: #ffdaef; text-transform: uppercase; letter-spacing: .19em; font-size: 10px; font-weight: 800; }
+    .welcome-copy h2 { font-family: Georgia, serif; font-size: clamp(23px, 4.8vw, 33px); margin: 4px 0 5px; }
+    .welcome-copy p { color: var(--muted); margin: 0; font-size: 13px; }
+    .stats { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin: 11px 0 0; }
+    .stat { padding: 6px 12px; border-radius: 999px; color: #ffeaf6; font-size: 12px; border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.08); }
     .stat strong { display: inline-block; }
     .stat strong.bump { animation: countPop .48s var(--ease-spring); }
-    .welcome-actions { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 12px; position: relative; }
+    .welcome-actions { display: flex; justify-content: center; gap: 7px; flex-wrap: wrap; margin-top: 10px; }
 
-    /* Interactive Fun Grid: 3D Wish Card + Sweet Note Jar */
+    /* Mode Switcher Tabs (Story Journey vs 36 Bonus Qs) */
+    .mode-tabs { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 14px; position: relative; }
+    .mode-tab {
+      border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.08); color: #f6e7ff;
+      border-radius: 999px; padding: 9px 18px; font: inherit; font-size: 13px; font-weight: 800; cursor: pointer;
+      transition: background .2s ease, transform .2s var(--ease-spring), color .2s ease, border-color .2s ease;
+    }
+    .mode-tab:hover { background: rgba(255,255,255,.16); transform: translateY(-1px); }
+    .mode-tab[aria-selected="true"] {
+      background: linear-gradient(100deg, #ffd4e8, #ffe6ad);
+      color: #4a1e44; border-color: transparent;
+      box-shadow: 0 6px 18px rgba(255,158,203,.26);
+    }
+
+    /* Main Interactive Card */
+    .main-card { padding: 22px clamp(18px, 4vw, 30px) 24px; margin-bottom: 16px; }
+    .scene-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; position: relative; }
+    .scene-meta { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .scene-emoji { font-size: 32px; display: inline-block; }
+    @media (prefers-reduced-motion: no-preference) { .scene-emoji { animation: wiggle 3.2s ease-in-out infinite; } }
+    .scene-title { font-family: Georgia, serif; font-size: clamp(22px, 4.4vw, 29px); margin: 4px 0 6px; color: #fff; position: relative; }
+    .scene-story { color: var(--muted); font-size: 14px; line-height: 1.6; margin: 0 0 12px; position: relative; }
+    .scene-prompt { font-size: 13px; font-weight: 800; color: #ffdced; margin: 0 0 8px; position: relative; }
+    .progress { height: 7px; background: rgba(255,255,255,.18); border-radius: 999px; overflow: hidden; margin: 16px 0 14px; position: relative; }
+    .progress span { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #ff8bc4, #ffe4a1, #c9a9ff); transition: width .5s var(--ease-smooth); }
+    .choice-grid { display: flex; gap: 9px; flex-wrap: wrap; justify-content: center; margin: 6px 0 4px; position: relative; }
+    .choice-btn {
+      color: #fff5fc; background: rgba(255,255,255,.11); border: 1px solid rgba(255,255,255,.24);
+      border-radius: 999px; padding: 10px 16px; font-size: 13px;
+    }
+    .choice-btn.is-selected {
+      background: linear-gradient(100deg, #ffd4e8, #ffe6ad);
+      color: #4a1e44; border-color: transparent;
+      box-shadow: 0 6px 18px rgba(255,158,203,.32);
+    }
+    .answer-input { min-height: 96px; resize: vertical; font-size: 14px; line-height: 1.55; }
+    .button-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; position: relative; }
+    .button-row .primary-btn { flex: 1 1 190px; }
+    .button-row .secondary-btn { flex: 1 1 150px; }
+    .saved-note { min-height: 18px; margin: 9px 2px 0; color: #ffe7a9; font-size: 12px; font-weight: 700; position: relative; text-align: center; }
+
+    /* Mood Filter Chips (Bonus 36 Questions tab) */
+    .mood-bar { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; position: relative; }
+    .mood-chip {
+      border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.07); color: #efe3ff;
+      border-radius: 999px; padding: 5px 11px; font: inherit; font-size: 11px; font-weight: 700; cursor: pointer;
+      transition: background .18s ease, transform .18s var(--ease-spring), color .18s ease;
+    }
+    .mood-chip:hover { background: rgba(255,255,255,.15); transform: translateY(-1px); }
+    .mood-chip[aria-pressed="true"] { background: linear-gradient(100deg, rgba(255,212,232,.92), rgba(255,230,173,.92)); color: #4a2146; border-color: transparent; }
+
+    /* Fun Grid: 3D Wish Card + Compliment Jar */
     .fun-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; margin-bottom: 16px; }
     @media (max-width: 600px) { .fun-grid { grid-template-columns: 1fr; } }
-
     .flip-scene { perspective: 1000px; min-height: 205px; }
     .flip-card {
       position: relative; width: 100%; height: 100%; min-height: 205px;
-      transform-style: preserve-3d;
-      transition: transform .72s var(--ease-spring);
+      transform-style: preserve-3d; transition: transform .72s var(--ease-spring);
       cursor: pointer; border: 0; background: transparent; padding: 0; text-align: center; color: inherit; font: inherit;
     }
     .flip-card.is-flipped { transform: rotateY(180deg); }
@@ -409,14 +423,8 @@
       backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); box-shadow: var(--shadow);
     }
     .flip-front .big-icon { font-size: 38px; filter: drop-shadow(0 6px 12px rgba(0,0,0,.22)); }
-    @media (prefers-reduced-motion: no-preference) {
-      .flip-front .big-icon { animation: float 3.8s ease-in-out infinite; }
-    }
-    .flip-back {
-      transform: rotateY(180deg);
-      background: linear-gradient(145deg, rgba(255,204,231,.24), rgba(169,134,255,.20));
-      border-color: rgba(255,228,161,.38);
-    }
+    @media (prefers-reduced-motion: no-preference) { .flip-front .big-icon { animation: float 3.8s ease-in-out infinite; } }
+    .flip-back { transform: rotateY(180deg); background: linear-gradient(145deg, rgba(255,204,231,.24), rgba(169,134,255,.20)); border-color: rgba(255,228,161,.38); }
     .card-kicker { font-size: 10px; letter-spacing: .16em; text-transform: uppercase; font-weight: 800; color: #ffe4a1; }
     .card-title { font-family: Georgia, serif; font-size: 20px; margin: 0; color: #fff; }
     .card-desc { font-size: 12.5px; color: var(--muted); margin: 0; line-height: 1.5; }
@@ -427,35 +435,6 @@
     .jar-emoji { font-size: 40px; display: inline-block; filter: drop-shadow(0 6px 12px rgba(0,0,0,.22)); }
     .jar-emoji.wiggle { animation: jarWiggle .55s var(--ease-spring) both; }
     .jar-note { min-height: 44px; font-size: 13.5px; line-height: 1.5; color: #fff9ff; background: rgba(20,12,49,.32); border: 1px solid rgba(255,255,255,.15); border-radius: 14px; padding: 10px 13px; width: 100%; display: grid; place-items: center; }
-
-    /* Question Card + Mood Filter Chips + Progress */
-    .question-card { padding: 21px clamp(18px, 4vw, 28px) 22px; }
-    .question-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; position: relative; }
-    .question-meta { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
-    .pill { background: rgba(255,211,231,.14); border: 1px solid rgba(255,211,231,.25); color: #ffdced; border-radius: 999px; padding: 6px 11px; font-size: 10px; text-transform: uppercase; letter-spacing: .12em; font-weight: 800; }
-    .pill-gold { background: rgba(255,228,161,.14); border-color: rgba(255,228,161,.3); color: #ffe7a9; }
-    .question-emoji { font-size: 28px; display: inline-block; }
-    @media (prefers-reduced-motion: no-preference) { .question-emoji { animation: wiggle 3.2s ease-in-out infinite; } }
-
-    .mood-bar { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 13px; position: relative; }
-    .mood-chip {
-      border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.07); color: #efe3ff;
-      border-radius: 999px; padding: 5px 11px; font: inherit; font-size: 11px; font-weight: 700; cursor: pointer;
-      transition: background .18s ease, border-color .18s ease, transform .18s var(--ease-spring), color .18s ease;
-    }
-    .mood-chip:hover { background: rgba(255,255,255,.15); transform: translateY(-1px); }
-    .mood-chip[aria-pressed="true"] {
-      background: linear-gradient(100deg, rgba(255,212,232,.9), rgba(255,230,173,.9));
-      color: #4a2146; border-color: transparent;
-    }
-
-    .question-card h2 { margin: 0 0 6px; font-size: 23px; }
-    .question-text { font-size: clamp(17px, 4vw, 21px) !important; color: white !important; font-weight: 700; line-height: 1.45 !important; margin: 4px 0 13px !important; }
-    .answer-input { min-height: 98px; resize: vertical; font-size: 14px; line-height: 1.55; }
-    .button-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; position: relative; }
-    .button-row .primary-btn { flex: 1 1 180px; }
-    .button-row .secondary-btn { flex: 1 1 140px; }
-    .saved-note { min-height: 18px; margin: 9px 2px 0; color: #ffe7a9; font-size: 12px; font-weight: 700; position: relative; }
 
     /* Memory Box */
     .vault { margin-top: 16px; padding: 20px clamp(17px, 4vw, 26px); }
@@ -480,16 +459,12 @@
       }
       .memory-item.is-new { animation: memorySlideIn .46s var(--ease-spring) both, newGlow 1.1s ease-out both; animation-delay: 0s; }
     }
-    .memory-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 5px; }
-    .memory-q { color: #ffcee5; font-size: 12px; font-weight: 800; line-height: 1.4; }
+    .memory-q { color: #ffcee5; font-size: 12px; font-weight: 800; line-height: 1.4; margin-bottom: 5px; }
     .memory-a { font-size: 13.5px; line-height: 1.55; color: #fff9ff; white-space: pre-wrap; overflow-wrap: anywhere; }
     .memory-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
     .memory-date { font-size: 11px; color: rgba(238,222,255,.64); }
     .memory-actions { display: flex; align-items: center; gap: 6px; }
-    .icon-btn {
-      padding: 4px 8px; border-radius: 8px; font-size: 11px; color: #f6e7ff;
-      background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.15);
-    }
+    .icon-btn { padding: 4px 8px; border-radius: 8px; font-size: 11px; color: #f6e7ff; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.15); }
     .icon-btn:hover { background: rgba(255,255,255,.18); }
     .icon-btn.danger:hover { background: rgba(255,112,150,.28); border-color: rgba(255,150,180,.5); }
     .empty { color: rgba(238,222,255,.68); font-size: 12px; text-align: center; padding: 14px 5px; }
@@ -500,67 +475,39 @@
     .text-btn:hover { color: #fff; }
     .tiny-note { text-align: center; color: rgba(236,222,255,.6); font-size: 11px; margin-top: 8px; }
 
-    /* Customize Dialog (Top-Layer animated + light dismiss) */
+    /* Customize Dialog */
     dialog.custom-dialog {
-      width: min(calc(100% - 28px), 460px);
-      border: 1px solid rgba(255,255,255,.26);
-      border-radius: 26px;
-      padding: 24px 22px 22px;
-      color: var(--ink);
+      width: min(calc(100% - 28px), 460px); border: 1px solid rgba(255,255,255,.26); border-radius: 26px;
+      padding: 24px 22px 22px; color: var(--ink);
       background: linear-gradient(155deg, rgba(46,27,82,.96), rgba(29,17,56,.97));
-      box-shadow: 0 28px 80px rgba(4, 2, 16, .65);
-      opacity: 0;
+      box-shadow: 0 28px 80px rgba(4, 2, 16, .65); opacity: 0;
       transition-property: opacity, transform, display, overlay;
-      transition-duration: .28s;
-      transition-timing-function: var(--ease-smooth);
-      transition-behavior: allow-discrete;
+      transition-duration: .28s; transition-timing-function: var(--ease-smooth); transition-behavior: allow-discrete;
     }
-    @media (prefers-reduced-motion: no-preference) {
-      dialog.custom-dialog { transform: scale(.93) translateY(10px); }
-    }
+    @media (prefers-reduced-motion: no-preference) { dialog.custom-dialog { transform: scale(.93) translateY(10px); } }
     dialog.custom-dialog::backdrop {
-      background-color: rgba(10, 5, 24, 0);
-      backdrop-filter: blur(4px);
+      background-color: rgba(10, 5, 24, 0); backdrop-filter: blur(4px);
       transition-property: background-color, display, overlay;
-      transition-duration: .28s;
-      transition-timing-function: ease-out;
-      transition-behavior: allow-discrete;
+      transition-duration: .28s; transition-timing-function: ease-out; transition-behavior: allow-discrete;
     }
     dialog.custom-dialog[open]:where(:not([data-closing])) {
       opacity: 1;
       @starting-style { opacity: 0; }
-      @media (prefers-reduced-motion: no-preference) {
-        transform: scale(1) translateY(0);
-        @starting-style { transform: scale(.93) translateY(10px); }
-      }
-      &::backdrop {
-        background-color: rgba(10, 5, 24, .62);
-        @starting-style { background-color: rgba(10, 5, 24, 0); }
-      }
+      @media (prefers-reduced-motion: no-preference) { transform: scale(1) translateY(0); @starting-style { transform: scale(.93) translateY(10px); } }
+      &::backdrop { background-color: rgba(10, 5, 24, .62); @starting-style { background-color: rgba(10, 5, 24, 0); } }
     }
-    @media (prefers-reduced-motion: reduce) {
-      dialog.custom-dialog { transition-duration: .12s; }
-    }
+    @media (prefers-reduced-motion: reduce) { dialog.custom-dialog { transition-duration: .12s; } }
     .dialog-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
     .dialog-head h2 { margin: 0; font-family: Georgia, serif; font-size: 24px; }
-    .dialog-close {
-      background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2); color: #fff;
-      width: 32px; height: 32px; border-radius: 50%; cursor: pointer; font-size: 16px; line-height: 1;
-    }
+    .dialog-close { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2); color: #fff; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; font-size: 16px; line-height: 1; }
     .dialog-close:hover { background: rgba(255,255,255,.2); }
     .dialog-body p { color: var(--muted); font-size: 13px; line-height: 1.5; margin: 0 0 14px; }
     .field { margin-bottom: 12px; text-align: left; }
-    .generated-box {
-      margin-top: 12px; padding: 10px 12px; border-radius: 13px; background: rgba(14,8,34,.55);
-      border: 1px solid rgba(255,228,161,.26); font-size: 12px; color: #ffe8b0;
-      word-break: break-all; line-height: 1.45;
-    }
+    .generated-box { margin-top: 12px; padding: 10px 12px; border-radius: 13px; background: rgba(14,8,34,.55); border: 1px solid rgba(255,228,161,.26); font-size: 12px; color: #ffe8b0; word-break: break-all; line-height: 1.45; }
 
-    /* Confetti & Heart Bursts */
+    /* Confetti, Heart Bursts & Toast */
     .confetti { position: fixed; top: -22px; z-index: 20; opacity: .92; pointer-events: none; animation: confettiFall linear forwards; }
     .heart-burst { position: fixed; z-index: 28; pointer-events: none; font-size: 16px; animation: burstHeart .78s var(--ease-smooth) forwards; }
-
-    /* Toast with @starting-style & discrete display transition */
     .toast {
       position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); translate: 0 0; scale: 1; opacity: 1;
       z-index: 40; max-width: calc(100% - 28px); padding: 12px 18px;
@@ -580,12 +527,11 @@
     }
 
     @media (max-width: 520px) {
-      .page { width: min(100% - 20px, 780px); padding-top: 12px; }
+      .page { width: min(100% - 20px, 790px); padding-top: 10px; }
       h1 .year { display: block; margin-left: 0; }
-      .hero-sub { font-size: 12.5px; }
-      .gate-card { padding: 16px 16px 18px; }
-      .question-card { padding: 18px 16px 20px; }
-      .vault-head { align-items: flex-start; }
+      .teddy-frame-btn { width: 134px; height: 134px; }
+      .step-card { padding: 18px 16px 20px; }
+      .main-card { padding: 18px 16px 20px; }
     }
   </style>
 </head>
@@ -619,79 +565,152 @@
     </header>
 
     <section class="hero" id="hero">
-      <div class="eyebrow" id="heroEyebrow">A tiny surprise, made with love</div>
-      <h1>Happy New Year <span class="year">2027!</span></h1>
-      <p class="hero-sub" id="heroSub">For Naina — because some friendships deserve their own little magical corner. May this year bring endless giggles, good memories, and lovely surprises. ✨</p>
-      <div class="countdown-wrap" id="countdownWrap" aria-live="off">
+      <div class="eyebrow">A little world made with love</div>
+      <h1>Friendship Wonderland <span class="year">2027!</span></h1>
+      <p class="hero-sub" id="heroSub">For Naina — a new chapter, a cute surprise, and lots of sweet memories for New Year 2027. ✨</p>
+      <div class="countdown-wrap" aria-live="off">
         <span class="countdown-label" id="countdownLabel">Countdown to 2027</span>
         <span class="countdown-digits" id="countdownDigits">--:--:--</span>
       </div>
-      <div class="decor-row" aria-hidden="true">
-        <span class="deco" data-pop="🎀">🎀</span>
-        <span class="deco" data-pop="🧸">🧸</span>
-        <span class="deco" data-pop="💗">💗</span>
-        <span class="deco" data-pop="🎁">🎁</span>
+    </section>
+
+    <!-- STEP 1: Cute Teddy Photo + "Kya tum meri dost banogi?" -->
+    <section id="welcome" class="glass-card step-card panel-transition">
+      <button class="teddy-frame-btn" data-teddy-hug type="button" aria-label="Tap the teddy bear for a warm hug">
+        <img class="teddy-img" src="teddy.jpg" alt="Cute plush teddy bear holding a pink heart surrounded by roses" />
+      </button>
+      <span class="pill">One important question</span>
+      <h2 class="step-question" id="welcomeQuestion">Naina… kya tum meri dost banogi ki nahi? 🥺</h2>
+      <p>Bas ek chhota sa sawaal hai, lekin iska jawab mere liye bahut special hai.</p>
+      <div class="actions">
+        <button class="primary-btn" id="yesBtn" type="button">YES, bilkul! 💖</button>
+        <button class="secondary-btn" id="noBtn" type="button">NO 🙈</button>
+      </div>
+      <p class="sky-tip">Tip: Teddy par tap karo hug ke liye · Khali aasman par tap karo fireworks ke liye 🎆</p>
+    </section>
+
+    <!-- STEP 2: Gentle "Sach mein NO?" -->
+    <section id="noPage" class="glass-card step-card panel-transition" hidden>
+      <button class="teddy-frame-btn is-small sad" data-teddy-hug type="button" aria-label="Tap the teddy bear">
+        <img class="teddy-img" src="teddy.jpg" alt="Cute teddy bear waiting hopefully" />
+      </button>
+      <h2 class="step-question">Sach mein NO? 🥺</h2>
+      <p>Ek baar aur soch lo… yahan ek chhoti si friendship story aur New Year surprises tumhara intezaar kar rahe hain. 💌</p>
+      <div class="actions">
+        <button class="primary-btn" id="retryBtn" type="button">Dobara sochti hoon 💗</button>
+        <button class="secondary-btn" id="endBtn" type="button">Mera jawab NO hai</button>
       </div>
     </section>
 
-    <section id="gate" class="glass-card gate-card panel-transition">
-      <button class="bear" id="bearWrap" type="button" aria-label="Tap the cute teddy bear for a giggle">
-        <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-          <ellipse cx="60" cy="109" rx="39" ry="7" fill="#1b1038" opacity=".24"/>
-          <g class="bear-ear-l">
-            <circle cx="29" cy="30" r="17" fill="#b97855"/>
-            <circle cx="29" cy="30" r="9" fill="#f1b99a"/>
-          </g>
-          <g class="bear-ear-r">
-            <circle cx="91" cy="30" r="17" fill="#b97855"/>
-            <circle cx="91" cy="30" r="9" fill="#f1b99a"/>
-          </g>
-          <ellipse cx="60" cy="65" rx="39" ry="40" fill="#d69a72"/>
-          <ellipse cx="60" cy="79" rx="24" ry="22" fill="#f4c9a8"/>
-          <ellipse class="bear-eye" cx="45" cy="57" rx="4" ry="5" fill="#3a2440"/>
-          <ellipse class="bear-eye" cx="75" cy="57" rx="4" ry="5" fill="#3a2440"/>
-          <circle cx="43.8" cy="55.2" r="1.3" fill="#fff" opacity=".85"/>
-          <circle cx="73.8" cy="55.2" r="1.3" fill="#fff" opacity=".85"/>
-          <ellipse cx="60" cy="68" rx="7" ry="5" fill="#654052"/>
-          <path d="M54 75 Q60 82 66 75" fill="none" stroke="#654052" stroke-width="2.5" stroke-linecap="round"/>
-          <ellipse cx="40" cy="68" rx="7" ry="4" fill="#ef9cab" opacity=".72"/>
-          <ellipse cx="80" cy="68" rx="7" ry="4" fill="#ef9cab" opacity=".72"/>
-          <path d="M45 30 Q60 17 75 30 Q66 41 60 37 Q54 41 45 30Z" fill="#ff79ae"/>
-          <circle cx="60" cy="31" r="5" fill="#ffd1e4"/>
-          <path d="M30 92 Q18 99 30 104 Q42 108 48 96" fill="#d69a72"/>
-          <path d="M90 92 Q102 99 90 104 Q78 108 72 96" fill="#d69a72"/>
-          <path d="M49 99 Q60 108 71 99" fill="none" stroke="#b97855" stroke-width="2" stroke-linecap="round"/>
-          <path class="bear-heart" d="M60 92 C48 81 36 94 60 108 C84 94 72 81 60 92Z" fill="#ff78ad"/>
-        </svg>
+    <!-- STEP 3: Sweet Exit -->
+    <section id="ended" class="glass-card step-card panel-transition" hidden>
+      <button class="teddy-frame-btn is-small" data-teddy-hug type="button" aria-label="Tap the teddy bear">
+        <img class="teddy-img" src="teddy.jpg" alt="Cute teddy bear wishing well" />
       </button>
-      <h2>Wait, bestie! 💌</h2>
-      <p id="gateDesc">This little gift is locked with one special date. Enter the day our friendship began to open your surprise.</p>
+      <h2 class="step-question">Thank you for answering honestly.</h2>
+      <p id="endedText">Yahin par ye little journey rukti hai. Take care, Naina. 💜</p>
+      <div class="actions">
+        <button class="primary-btn" id="backBtn" type="button">Back to first page</button>
+      </div>
+    </section>
+
+    <!-- STEP 4: Friendship Date Lock -->
+    <section id="lock" class="glass-card step-card panel-transition" hidden>
+      <button class="teddy-frame-btn is-small" id="lockTeddy" data-teddy-hug type="button" aria-label="Tap the teddy bear">
+        <img class="teddy-img" src="teddy.jpg" alt="Happy teddy bear holding a pink heart" />
+      </button>
+      <span class="pill pill-gold">Yay! Friendship mode unlocked 💞</span>
+      <h2 class="step-question">Enter our special date!</h2>
+      <p>Hamari friendship ki special date likho, phir poori surprise world khul jayegi. ✨</p>
       <form id="unlockForm" autocomplete="off">
         <label class="date-label" for="friendDate">OUR SPECIAL DATE</label>
-        <input id="friendDate" class="date-input" type="text" inputmode="numeric" placeholder="DD/MM/YYYY  ·  10/04/2024" maxlength="10" aria-describedby="dateHint dateError" />
-        <button class="primary-btn" type="submit">Unlock your surprise ✨</button>
+        <input id="friendDate" class="date-input" type="text" inputmode="numeric" placeholder="DD/MM/YYYY" maxlength="10" aria-describedby="dateHint dateError" />
+        <div class="actions full">
+          <button class="primary-btn" id="unlockBtn" type="submit">Open our world ✨</button>
+        </div>
         <div id="dateError" class="error" role="alert"></div>
       </form>
       <p class="hint" id="dateHint">Hint: Think of our special day — 10 April 2024. ♡</p>
-      <p class="sky-tip">Tip: Tap anywhere on the night sky for fireworks 🎆</p>
+      <div class="small-actions">
+        <button id="lockBackBtn" class="text-btn" type="button">← Back</button>
+      </div>
     </section>
 
+    <!-- STEP 5: Full Animated Friendship Wonderland -->
     <section id="content" class="content panel-transition" hidden>
       <div class="glass-card welcome-strip">
-        <div class="tiny">you made it in, bestie!</div>
-        <h2 id="welcomeTitle">Naina's Friendship Wonderland 🧸</h2>
-        <p>Every visit brings a new question, a secret 2027 wish, and a sweet memory to keep.</p>
-        <div class="stats">
-          <span class="stat">🎀 Visits: <strong id="visitCount">1</strong></span>
-          <span class="stat">💌 Memories: <strong id="memoryCount">0</strong></span>
-          <span class="stat">🃏 Seen: <strong id="seenCount">1</strong>/<strong id="totalQuestionsCount">36</strong></span>
-        </div>
-        <div class="welcome-actions">
-          <button id="popFireworksBtn" class="chip-btn" type="button">🎆 Pop fireworks</button>
-          <button id="lockAgainBtn" class="chip-btn" type="button">🔒 Lock gate</button>
+        <img class="teddy-mini" data-teddy-hug src="teddy.jpg" alt="Cute teddy bear with pink heart" />
+        <div class="welcome-copy">
+          <div class="tiny">you made it in, bestie!</div>
+          <h2 id="welcomeTitle">Naina's Friendship Wonderland 🧸</h2>
+          <p>Har visit par ek nayi Hinglish story, ek secret 2027 wish, aur sweet memories!</p>
+          <div class="stats">
+            <span class="stat">🎀 Visits: <strong id="visitCount">1</strong></span>
+            <span class="stat">💌 Memories: <strong id="memoryCount">0</strong></span>
+            <span class="stat">🃏 Seen: <strong id="seenCount">0</strong>/<strong id="totalQuestionsCount">36</strong></span>
+          </div>
+          <div class="welcome-actions">
+            <button id="popFireworksBtn" class="chip-btn" type="button">🎆 Pop fireworks</button>
+            <button id="replayIntroBtn" class="chip-btn" type="button">🧸 Replay intro</button>
+            <button id="lockAgainBtn" class="chip-btn" type="button">🔒 Lock gate</button>
+          </div>
         </div>
       </div>
 
+      <!-- Tab Switcher -->
+      <div class="mode-tabs" role="tablist" aria-label="Choose wonderland mode">
+        <button class="mode-tab" id="tabStory" type="button" role="tab" aria-selected="true" aria-controls="panelStory">📖 Story Journey (10)</button>
+        <button class="mode-tab" id="tabBonus" type="button" role="tab" aria-selected="false" aria-controls="panelBonus">🃏 Bonus Questions (36)</button>
+      </div>
+
+      <!-- TAB 1: 10-Scene Shuffled Hinglish Story Journey -->
+      <section id="panelStory" class="glass-card main-card" role="tabpanel" aria-labelledby="tabStory">
+        <div class="scene-top">
+          <div class="scene-meta">
+            <span class="pill" id="scenePhase">01 · SWEET START</span>
+            <span class="pill pill-gold" id="sceneCounter">1 / 10</span>
+          </div>
+          <span class="scene-emoji" id="sceneEmoji">🧸</span>
+        </div>
+        <h2 class="scene-title" id="sceneTitle">Hamari dosti ka sabse cute part kya hai?</h2>
+        <p class="scene-story" id="sceneStory">Loading your surprise…</p>
+        <div class="scene-prompt" id="scenePrompt"></div>
+        <div id="sceneInteraction"></div>
+        <div class="progress" aria-label="Journey progress"><span id="sceneBar" style="width:10%"></span></div>
+        <div class="button-row">
+          <button id="sceneNextBtn" class="primary-btn" type="button">Save & Next surprise ✨</button>
+          <button id="sceneSkipBtn" class="secondary-btn" type="button">Shuffle next ↻</button>
+        </div>
+        <div id="sceneNote" class="saved-note" aria-live="polite"></div>
+      </section>
+
+      <!-- TAB 2: 36 Shuffle-Bag Bonus Questions with Mood Filters -->
+      <section id="panelBonus" class="glass-card main-card" role="tabpanel" aria-labelledby="tabBonus" hidden>
+        <div class="scene-top">
+          <div class="scene-meta">
+            <span class="pill">bestie bonus question</span>
+            <span class="pill pill-gold" id="questionMoodPill">Memory</span>
+          </div>
+          <span class="scene-emoji" id="questionEmoji">💗</span>
+        </div>
+        <div class="mood-bar" id="moodBar" role="group" aria-label="Filter question mood">
+          <button class="mood-chip" type="button" data-mood="all" aria-pressed="true">All moods</button>
+          <button class="mood-chip" type="button" data-mood="Memory" aria-pressed="false">🥹 Memory</button>
+          <button class="mood-chip" type="button" data-mood="Laughs" aria-pressed="false">😂 Laughs</button>
+          <button class="mood-chip" type="button" data-mood="2027 Wish" aria-pressed="false">✨ 2027 Wish</button>
+          <button class="mood-chip" type="button" data-mood="Heartfelt" aria-pressed="false">💗 Heartfelt</button>
+        </div>
+        <h2 class="scene-title" id="questionText">Loading your surprise question…</h2>
+        <label class="date-label" for="answerInput">YOUR ANSWER</label>
+        <textarea id="answerInput" class="answer-input" placeholder="Yahan apna dil wala answer likho… 💭" maxlength="1200"></textarea>
+        <div class="button-row">
+          <button id="saveAnswer" class="primary-btn" type="button">Save this memory 💝</button>
+          <button id="nextQuestion" class="secondary-btn" type="button">Next fresh question ↻</button>
+        </div>
+        <div id="savedNote" class="saved-note" aria-live="polite"></div>
+      </section>
+
+      <!-- Fun Interactive Duo: 3D Wish Flip Card + Compliment Jar -->
       <div class="fun-grid">
         <div class="flip-scene">
           <button id="wishFlipBtn" class="flip-card" type="button" aria-label="Flip your 2027 New Year wish card">
@@ -699,7 +718,7 @@
               <span class="card-kicker">mystery fortune card</span>
               <span class="big-icon" aria-hidden="true">🃏</span>
               <h3 class="card-title">Your 2027 Wish</h3>
-              <p class="card-desc">Tap to flip and reveal a little New Year blessing picked just for you ✨</p>
+              <p class="card-desc">Tap to flip and reveal a New Year blessing picked just for you ✨</p>
             </div>
             <div class="flip-face flip-back">
               <span class="card-kicker">for your 2027 ✨</span>
@@ -712,44 +731,17 @@
         <div class="glass-card jar-card">
           <span class="card-kicker">compliment jar</span>
           <span class="jar-emoji" id="jarEmoji" aria-hidden="true">🫙</span>
-          <div class="jar-note" id="jarNote">Tap the button below to pull a sweet reminder ♡</div>
+          <div class="jar-note" id="jarNote">Tap below to pull a sweet reminder ♡</div>
           <button id="pullNoteBtn" class="secondary-btn" type="button" style="width:100%">Pull a sweet note 💗</button>
         </div>
       </div>
 
-      <section class="glass-card question-card" aria-labelledby="questionHeading">
-        <div class="question-top">
-          <div class="question-meta">
-            <span class="pill">bestie question</span>
-            <span class="pill pill-gold" id="questionMoodPill">Memory</span>
-          </div>
-          <span class="question-emoji" id="questionEmoji">💗</span>
-        </div>
-
-        <div class="mood-bar" id="moodBar" role="group" aria-label="Filter question mood">
-          <button class="mood-chip" type="button" data-mood="all" aria-pressed="true">All moods</button>
-          <button class="mood-chip" type="button" data-mood="Memory" aria-pressed="false">🥹 Memory</button>
-          <button class="mood-chip" type="button" data-mood="Laughs" aria-pressed="false">😂 Laughs</button>
-          <button class="mood-chip" type="button" data-mood="2027 Wish" aria-pressed="false">✨ 2027 Wish</button>
-          <button class="mood-chip" type="button" data-mood="Heartfelt" aria-pressed="false">💗 Heartfelt</button>
-        </div>
-
-        <h2 id="questionHeading">A little question for you…</h2>
-        <p class="question-text" id="questionText">Loading your surprise question…</p>
-        <label class="date-label" for="answerInput">YOUR ANSWER</label>
-        <textarea id="answerInput" class="answer-input" placeholder="Write whatever is in your heart… 💭" maxlength="1200"></textarea>
-        <div class="button-row">
-          <button id="saveAnswer" class="primary-btn" type="button">Save this memory 💝</button>
-          <button id="nextQuestion" class="secondary-btn" type="button">Next fresh question ↻</button>
-        </div>
-        <div id="savedNote" class="saved-note" aria-live="polite"></div>
-      </section>
-
+      <!-- Memory Box -->
       <section class="glass-card vault">
         <div class="vault-head">
           <div>
             <h3>Our little memory box 📮</h3>
-            <div class="vault-count">Saved safely in this browser (no server needed).</div>
+            <div class="vault-count">Story Journey aur Bonus Questions ke sab answers yahan browser mein save rehte hain.</div>
           </div>
           <span aria-hidden="true" style="font-size:25px">💞</span>
         </div>
@@ -764,9 +756,8 @@
     </section>
 
     <footer class="footer">
-      Made for <strong id="footerName">Naina</strong>, with a little sparkle and a lot of friendship. 💗<br />
-      Here's to more laughter, silly talks, and beautiful memories in 2027.
-      <div class="tiny-note">Anyone can make their own personalized link via “✨ Make yours” above!</div>
+      Made for <strong id="footerName">Naina</strong>, with friendship, teddy hugs & a little magic · 2027 💗
+      <div class="tiny-note">Anyone can create their own personalized link using “✨ Make yours” above!</div>
     </footer>
   </main>
 
@@ -776,7 +767,7 @@
       <button id="closeCustomDialog" class="dialog-close" type="button" aria-label="Close dialog">×</button>
     </div>
     <div class="dialog-body">
-      <p>Personalize this New Year 2027 surprise for your bestie, partner, or sibling and share their unique link!</p>
+      <p>Apne kisi bhi bestie ke liye personalized New Year 2027 link banao aur WhatsApp/Instagram par share karo!</p>
       <form id="customForm" autocomplete="off">
         <div class="field">
           <label class="date-label" for="customName">FRIEND'S NAME</label>
@@ -806,8 +797,8 @@
 
   <script>
     /* ---------------------------------------------------------------
-       FRIENDSHIP NEW YEAR 2027 SURPRISE (Public & Customizable Edition)
-       Default: Naina · 10/04/2024
+       FRIENDSHIP WONDERLAND 2027 (v3 — Teddy Photo + Hinglish Story)
+       Default: Naina · 10/04/2024 (also accepts 10/4/2024)
        Custom URLs: ?name=Friend&date=DD/MM/YYYY&hint=...
        Storage: IndexedDB with localStorage fallback (device-local).
        --------------------------------------------------------------- */
@@ -824,7 +815,6 @@
       const set = new Set();
       if (!d) return set;
       set.add(d);
-      // Accept both DDMMYYYY and DMMYYYY / DDMYYYY forms (e.g. 10/04/2024 & 10/4/2024)
       const parts = String(raw || '').split(/[^0-9]+/).filter(Boolean);
       if (parts.length === 3) {
         const day = parts[0].padStart(2, '0');
@@ -840,7 +830,6 @@
         set.add(String(day) + String(mon) + yr);
         set.add(d.slice(0, 2) + String(mon) + yr);
       } else if (d.length === 7) {
-        // e.g. 1042024 -> also allow 10042024
         set.add(d.slice(0, 2) + '0' + d.slice(2));
         set.add('0' + d);
       }
@@ -860,11 +849,26 @@
       : (customDateParam ? 'Hint: Enter the special date in DD/MM/YYYY format. ♡' : DEFAULT_HINT);
     const STORAGE_SCOPE = (FRIEND_NAME.toLowerCase().replace(/[^a-z0-9]/g, '') || 'friend') + '_' + digitsOnly(TARGET_DATE_RAW);
 
-    const DB_NAME = 'FriendshipNY2027_' + STORAGE_SCOPE;
+    const DB_NAME = 'FriendshipWonderland2027_' + STORAGE_SCOPE;
     const DB_VERSION = 1;
     const META_STORE = 'meta';
     const MEMORY_STORE = 'memories';
 
+    /* 10-Scene Interactive Hinglish Story Journey */
+    const storyScenes = [
+      { id: 's01', phase: '01 · SWEET START', emoji: '🧸', title: 'Hamari dosti ka sabse cute part kya hai?', story: 'Kabhi-kabhi chhoti si baat bhi kisi din ko special bana deti hai. Tumhari favourite friendship memory kaunsi hai?', prompt: 'Tumhari favourite memory?' },
+      { id: 's02', phase: '02 · FUNNY MOOD', emoji: '🤣', title: 'Sach sach batana!', story: 'Ham dono mein sabse funny harkatein kaun karta hai? Kaunsi baat yaad karke abhi bhi hasi aa jaati hai?', prompt: 'Apna funny answer likho…' },
+      { id: 's03', phase: '03 · DEEP TALKS', emoji: '🌙', title: 'Ek dil wali baat…', story: 'Jab tumhara mood off hota hai, tum chahti ho dost advice de, tumhari baat sune, ya bas tumhare saath rahe?', prompt: 'Tumhe kya achha lagta hai?' },
+      { id: 's04', phase: '04 · TRUST & CARE', emoji: '🫶', title: 'Dosti mein sabse zaroori kya hai?', story: 'Trust, honesty, respect ya understanding? Galtiyan ho sakti hain, par unhe sudharne ki willingness bhi important hai.', prompt: 'Tumhare liye sabse important kya hai?' },
+      { id: 's05', phase: '05 · RANDOM CHOICE', emoji: '🍓', title: 'Choose your vibe!', story: 'Aaj ka mood pick karo. Iska koi wrong answer nahi hai!', prompt: 'Aaj ka mood choose karo:', choices: ['Full masti 🤣', 'Peaceful & calm 🌷', 'Emotional talks 🥹', 'Adventure mode 🌈'] },
+      { id: 's06', phase: '06 · MEMORY LANE', emoji: '📸', title: 'Agar hamari dosti movie hoti…', story: 'Toh uska naam kya hota? Comedy, drama, emotional rollercoaster ya blockbuster? Title tum decide karo!', prompt: 'Movie ka naam?' },
+      { id: 's07', phase: '07 · FUTURE WISH', emoji: '🌠', title: '2027 ke liye ek wish!', story: 'Naye saal mein tum apne liye aur hamari friendship ke liye kya wish karogi? Jo dil mein ho, wahi likhna.', prompt: 'Your 2027 wish…' },
+      { id: 's08', phase: '08 · APPRECIATION', emoji: '🌹', title: 'Ek achhi si baat batao', story: 'Mujhmein kaunsi quality genuinely achhi lagti hai? Aur ek cheez jo hum friendship mein aur better kar sakte hain?', prompt: 'Dil se answer do…' },
+      { id: 's09', phase: '09 · THIS OR THAT', emoji: '🍿', title: 'Quick friendship round!', story: 'Ek choose karo — no overthinking! 😄', prompt: 'Hamari ideal hangout?', choices: ['Movie + snacks 🍿', 'Long walk + talks 🌙', 'Shopping + photos 🛍️', 'Random adventure 🎡'] },
+      { id: 's10', phase: '10 · NEW YEAR NOTE', emoji: '🎆', title: `Happy New Year 2027, ${FRIEND_NAME}!`, story: 'Thank you for being part of this friendship story. Har din perfect nahi hota, lekin care, respect aur honest communication se dosti aur khoobsurat banti hai. I hope 2027 brings you happiness, confidence, laughter & unforgettable memories. 💗', prompt: `${FRIEND_NAME} ka New Year message` }
+    ];
+
+    /* 36 Shuffle-Bag Bonus Questions across 4 Moods */
     const questions = [
       { id: 'q01', mood: 'Memory', emoji: '🥹', text: 'What is one moment from our friendship that still makes you smile instantly?' },
       { id: 'q02', mood: 'Laughs', emoji: '😂', text: 'What is the funniest thing we have ever done or laughed uncontrollably about?' },
@@ -945,8 +949,10 @@
     ];
 
     /* Apply personalization safely via textContent */
-    document.title = `For ${FRIEND_NAME} · New Year 2027`;
-    document.getElementById('heroSub').textContent = `For ${FRIEND_NAME} — because some friendships deserve their own little magical corner. May this year bring endless giggles, good memories, and lovely surprises. ✨`;
+    document.title = `For ${FRIEND_NAME} · Friendship Wonderland 2027`;
+    document.getElementById('heroSub').textContent = `For ${FRIEND_NAME} — a new chapter, a cute surprise, and lots of sweet memories for New Year 2027. ✨`;
+    document.getElementById('welcomeQuestion').textContent = `${FRIEND_NAME}… kya tum meri dost banogi ki nahi? 🥺`;
+    document.getElementById('endedText').textContent = `Yahin par ye little journey rukti hai. Take care, ${FRIEND_NAME}. 💜`;
     document.getElementById('welcomeTitle').textContent = `${FRIEND_NAME}'s Friendship Wonderland 🧸`;
     document.getElementById('footerName').textContent = FRIEND_NAME;
     document.getElementById('dateHint').textContent = HINT_TEXT;
@@ -954,12 +960,22 @@
     document.getElementById('totalQuestionsCount').textContent = String(questions.length);
 
     /* DOM refs */
-    const gate = document.getElementById('gate');
-    const bearWrap = document.getElementById('bearWrap');
-    const content = document.getElementById('content');
-    const unlockForm = document.getElementById('unlockForm');
+    const stepIds = ['welcome', 'noPage', 'ended', 'lock', 'content'];
+    const steps = Object.fromEntries(stepIds.map(id => [id, document.getElementById(id)]));
     const friendDate = document.getElementById('friendDate');
     const dateError = document.getElementById('dateError');
+    const lockTeddy = document.getElementById('lockTeddy');
+    const scenePhase = document.getElementById('scenePhase');
+    const sceneCounter = document.getElementById('sceneCounter');
+    const sceneEmoji = document.getElementById('sceneEmoji');
+    const sceneTitle = document.getElementById('sceneTitle');
+    const sceneStory = document.getElementById('sceneStory');
+    const scenePrompt = document.getElementById('scenePrompt');
+    const sceneInteraction = document.getElementById('sceneInteraction');
+    const sceneBar = document.getElementById('sceneBar');
+    const sceneNextBtn = document.getElementById('sceneNextBtn');
+    const sceneSkipBtn = document.getElementById('sceneSkipBtn');
+    const sceneNote = document.getElementById('sceneNote');
     const questionText = document.getElementById('questionText');
     const questionEmoji = document.getElementById('questionEmoji');
     const questionMoodPill = document.getElementById('questionMoodPill');
@@ -978,6 +994,11 @@
     const customDialog = document.getElementById('customDialog');
 
     let db = null;
+    let activeStep = 'welcome';
+    let sceneOrder = [];
+    let sceneIdx = 0;
+    let journeyFinished = false;
+    let currentChoice = '';
     let currentQuestion = null;
     let activeMood = 'all';
     let toastTimer = null;
@@ -989,14 +1010,14 @@
     const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
     function shouldAnimate() { return !motionPaused && !reducedMotionQuery.matches; }
 
-    /* Fallback sibling-index for browsers without CSS sibling-index() */
+    /* Fallback sibling-index */
     const supportsSiblingIndex = CSS.supports?.('animation-delay: calc(sibling-index() * 0.1s)');
     function applySiblingIndexFallback(container) {
       if (supportsSiblingIndex || !container) return;
       [...container.children].forEach((el, idx) => { el.style.setProperty('--sibling-index', idx + 1); });
     }
     applySiblingIndexFallback(document.getElementById('hero'));
-    applySiblingIndexFallback(content);
+    applySiblingIndexFallback(steps.content);
 
     /* Feature-detect discrete display transitions (Firefox fallback) */
     let supportsDisplayTransition;
@@ -1017,14 +1038,14 @@
     }
 
     async function hideElement(el) {
-      if (el.hidden) return;
+      if (!el || el.hidden) return;
       if (canTransitionDisplay()) { el.hidden = true; }
       else { el.setAttribute('data-closing', ''); }
       const animations = el.getAnimations();
       if (animations.length > 0) {
         await Promise.race([
           Promise.allSettled(animations.map(a => a.finished)),
-          new Promise(r => setTimeout(r, 700))
+          new Promise(r => setTimeout(r, 600))
         ]);
       }
       if (el.hasAttribute('data-closing')) {
@@ -1033,8 +1054,22 @@
       }
     }
     function showElement(el) {
+      if (!el) return;
       el.removeAttribute('data-closing');
       el.hidden = false;
+    }
+    async function goToStep(nextId) {
+      if (nextId === activeStep) return;
+      const prevEl = steps[activeStep];
+      const nextEl = steps[nextId];
+      activeStep = nextId;
+      await hideElement(prevEl);
+      showElement(nextEl);
+      if (nextId === 'content') {
+        nextEl.scrollIntoView({ behavior: shouldAnimate() ? 'smooth' : 'auto', block: 'start' });
+      } else {
+        window.scrollTo({ top: 0, behavior: shouldAnimate() ? 'smooth' : 'auto' });
+      }
     }
     async function closeTopLayer(dialog) {
       if (!dialog.open) return;
@@ -1053,21 +1088,17 @@
       dialog.close();
     }
 
-    /* Live Countdown to Jan 1, 2027 (local device time) */
+    /* Live Countdown to Jan 1, 2027 */
     const countdownLabel = document.getElementById('countdownLabel');
     const countdownDigits = document.getElementById('countdownDigits');
     const target2027 = new Date(2027, 0, 1, 0, 0, 0).getTime();
     let midnightCelebrated = false;
-
     function updateCountdown() {
       const diff = target2027 - Date.now();
       if (diff <= 0) {
         countdownLabel.textContent = '🎉 IT IS HERE';
         countdownDigits.textContent = 'Happy New Year 2027!';
-        if (!midnightCelebrated) {
-          midnightCelebrated = true;
-          launchFireworksShow();
-        }
+        if (!midnightCelebrated) { midnightCelebrated = true; launchFireworksShow(); }
         return;
       }
       const totalSec = Math.floor(diff / 1000);
@@ -1077,35 +1108,27 @@
       const secs = totalSec % 60;
       const pad = n => String(n).padStart(2, '0');
       countdownLabel.textContent = 'Countdown to 2027';
-      countdownDigits.textContent = days > 0
-        ? `${days}d ${pad(hrs)}h ${pad(mins)}m ${pad(secs)}s`
-        : `${pad(hrs)}:${pad(mins)}:${pad(secs)}`;
+      countdownDigits.textContent = days > 0 ? `${days}d ${pad(hrs)}h ${pad(mins)}m ${pad(secs)}s` : `${pad(hrs)}:${pad(mins)}:${pad(secs)}`;
     }
     updateCountdown();
     setInterval(updateCountdown, 1000);
 
-    /* Motion Pause / Play control */
-    function updateMotionButton() {
+    /* Motion Toggle */
+    motionToggle.addEventListener('click', () => {
+      motionPaused = !motionPaused;
       if (motionPaused) {
         document.documentElement.dataset.motion = 'paused';
         motionToggle.textContent = '▶ Play motion';
+        stopFireworks();
       } else {
         delete document.documentElement.dataset.motion;
         motionToggle.textContent = '⏸ Pause motion';
       }
-    }
-    motionToggle.addEventListener('click', () => {
-      motionPaused = !motionPaused;
-      updateMotionButton();
-      if (motionPaused) stopFireworks();
     });
 
-    /* Canvas Firework Bursts (with rocket shimmer rings & tap-anywhere support) */
+    /* Canvas Fireworks */
     const fxCtx = fxCanvas.getContext('2d');
-    let fxParticles = [];
-    let fxRings = [];
-    let fxRafId = null;
-
+    let fxParticles = [], fxRings = [], fxRafId = null;
     function resizeFxCanvas() {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       fxCanvas.width = Math.floor(window.innerWidth * dpr);
@@ -1123,58 +1146,36 @@
         const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
         const speed = 1.6 + Math.random() * 4.5;
         fxParticles.push({
-          x, y,
-          vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed - 0.65,
-          size: 1.7 + Math.random() * 2.5,
-          alpha: 1,
-          decay: 0.014 + Math.random() * 0.014,
+          x, y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed - 0.65,
+          size: 1.7 + Math.random() * 2.5, alpha: 1, decay: 0.014 + Math.random() * 0.014,
           color: palette[Math.floor(Math.random() * palette.length)]
         });
       }
       if (!fxRafId) fxRafId = requestAnimationFrame(tickFireworks);
     }
-
     function tickFireworks() {
       fxCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
       if (!shouldAnimate()) { stopFireworks(); return; }
-
       fxRings = fxRings.filter(r => r.alpha > 0.02);
       for (const ring of fxRings) {
-        ring.r += (ring.maxR - ring.r) * 0.14;
-        ring.alpha -= 0.032;
-        fxCtx.globalAlpha = Math.max(ring.alpha, 0);
-        fxCtx.strokeStyle = ring.color;
-        fxCtx.lineWidth = 1.6;
-        fxCtx.beginPath();
-        fxCtx.arc(ring.x, ring.y, ring.r, 0, Math.PI * 2);
-        fxCtx.stroke();
+        ring.r += (ring.maxR - ring.r) * 0.14; ring.alpha -= 0.032;
+        fxCtx.globalAlpha = Math.max(ring.alpha, 0); fxCtx.strokeStyle = ring.color; fxCtx.lineWidth = 1.6;
+        fxCtx.beginPath(); fxCtx.arc(ring.x, ring.y, ring.r, 0, Math.PI * 2); fxCtx.stroke();
       }
-
       fxParticles = fxParticles.filter(p => p.alpha > 0.02);
       for (const p of fxParticles) {
-        p.x += p.vx; p.y += p.vy;
-        p.vy += 0.055; p.vx *= 0.985; p.alpha -= p.decay;
-        fxCtx.globalAlpha = Math.max(p.alpha, 0);
-        fxCtx.fillStyle = p.color;
-        fxCtx.beginPath();
-        fxCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-        fxCtx.fill();
+        p.x += p.vx; p.y += p.vy; p.vy += 0.055; p.vx *= 0.985; p.alpha -= p.decay;
+        fxCtx.globalAlpha = Math.max(p.alpha, 0); fxCtx.fillStyle = p.color;
+        fxCtx.beginPath(); fxCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2); fxCtx.fill();
       }
       fxCtx.globalAlpha = 1;
-      if (fxParticles.length > 0 || fxRings.length > 0) {
-        fxRafId = requestAnimationFrame(tickFireworks);
-      } else {
-        fxRafId = null;
-      }
+      fxRafId = (fxParticles.length > 0 || fxRings.length > 0) ? requestAnimationFrame(tickFireworks) : null;
     }
-
     function stopFireworks() {
       fxParticles = []; fxRings = [];
       if (fxRafId) { cancelAnimationFrame(fxRafId); fxRafId = null; }
       fxCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
     }
-
     function launchFireworksShow() {
       if (!shouldAnimate()) return;
       const w = window.innerWidth, h = window.innerHeight;
@@ -1184,25 +1185,22 @@
       setTimeout(() => shouldAnimate() && spawnBurst(w * 0.34, h * 0.32, 28), 900);
     }
 
-    /* Click/tap open night sky for instant mini firework */
+    /* Click/tap open night sky for mini firework */
     document.addEventListener('pointerdown', (event) => {
       if (customDialog.open) return;
-      const interactive = event.target.closest('button, input, textarea, a, label, dialog, .glass-card, .flip-card');
-      if (interactive) return;
+      if (event.target.closest('button, input, textarea, a, label, dialog, .glass-card, .flip-card')) return;
       spawnBurst(event.clientX, event.clientY, 24);
     });
 
     function spawnHeartBurstFrom(el, symbols = ['💗', '✦', '♡', '🎀', '✨']) {
       if (!shouldAnimate() || !el) return;
       const rect = el.getBoundingClientRect();
-      const cx = rect.left + rect.width / 2;
-      const cy = rect.top + rect.height / 2;
+      const cx = rect.left + rect.width / 2, cy = rect.top + rect.height / 2;
       for (let i = 0; i < 12; i++) {
         const angle = (Math.PI * 2 * i) / 12 + (Math.random() - 0.5) * 0.4;
         const dist = 48 + Math.random() * 54;
         const span = document.createElement('span');
-        span.className = 'heart-burst';
-        span.textContent = symbols[i % symbols.length];
+        span.className = 'heart-burst'; span.textContent = symbols[i % symbols.length];
         span.style.left = cx + 'px'; span.style.top = cy + 'px';
         span.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
         span.style.setProperty('--ty', (Math.sin(angle) * dist - 18) + 'px');
@@ -1212,7 +1210,24 @@
       }
     }
 
-    /* Fisher-Yates shuffle helper */
+    function launchConfetti() {
+      if (!shouldAnimate()) return;
+      const symbols = ['✦', '♡', '✧', '🎀', '💗', '✨', '🎊'];
+      const colors = ['#ffd0e7', '#ffe6a8', '#d6c1ff', '#ffffff', '#ff9ecb'];
+      for (let i = 0; i < 42; i++) {
+        const piece = document.createElement('span');
+        piece.className = 'confetti'; piece.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        piece.style.left = Math.random() * 100 + 'vw';
+        piece.style.color = colors[Math.floor(Math.random() * colors.length)];
+        piece.style.fontSize = (11 + Math.random() * 13) + 'px';
+        piece.style.setProperty('--drift-x', ((Math.random() - 0.5) * 150) + 'px');
+        piece.style.animationDuration = (2.4 + Math.random() * 2.5) + 's';
+        piece.style.animationDelay = (Math.random() * .55) + 's';
+        document.body.appendChild(piece);
+        setTimeout(() => piece.remove(), 5800);
+      }
+    }
+
     function shuffleArray(list) {
       const arr = list.slice();
       for (let i = arr.length - 1; i > 0; i--) {
@@ -1222,20 +1237,45 @@
       return arr;
     }
 
-    /* Interactive decor emojis & teddy tap */
-    document.querySelectorAll('.deco').forEach(el => {
+    function showToast(message) {
+      toast.textContent = message;
+      showElement(toast);
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { hideElement(toast); }, 2700);
+    }
+
+    /* Interactive Teddy Hug everywhere the teddy appears */
+    document.querySelectorAll('[data-teddy-hug]').forEach(el => {
       el.addEventListener('click', () => {
-        spawnHeartBurstFrom(el, [el.dataset.pop || '✨', '✦', '💗', '✧']);
+        if (shouldAnimate()) {
+          el.classList.remove('cheer'); void el.offsetWidth; el.classList.add('cheer');
+        }
+        spawnHeartBurstFrom(el, ['🧸', '💗', '🌹', '♡', '✨']);
+        showToast(`Teddy sends ${FRIEND_NAME} a big warm hug! 🧸💗`);
       });
     });
-    bearWrap.addEventListener('click', () => {
-      if (shouldAnimate()) {
-        bearWrap.classList.remove('cheer');
-        void bearWrap.offsetWidth;
-        bearWrap.classList.add('cheer');
-      }
-      spawnHeartBurstFrom(bearWrap, ['🧸', '💗', '♡', '✨']);
-      showToast(`Teddy sends ${FRIEND_NAME} a big warm hug! 🧸`);
+
+    /* Entry Story Navigation */
+    document.getElementById('yesBtn').addEventListener('click', async (event) => {
+      spawnHeartBurstFrom(event.currentTarget, ['💖', '💗', '✨', '🎀']);
+      launchConfetti();
+      await goToStep('lock');
+      setTimeout(() => friendDate.focus(), 250);
+    });
+    document.getElementById('noBtn').addEventListener('click', () => goToStep('noPage'));
+    document.getElementById('retryBtn').addEventListener('click', () => goToStep('welcome'));
+    document.getElementById('endBtn').addEventListener('click', () => goToStep('ended'));
+    document.getElementById('backBtn').addEventListener('click', () => goToStep('welcome'));
+    document.getElementById('lockBackBtn').addEventListener('click', () => goToStep('welcome'));
+
+    /* Auto-format DD/MM/YYYY date input while typing */
+    friendDate.addEventListener('input', (event) => {
+      let v = digitsOnly(event.target.value).slice(0, 8);
+      if (v.length > 4) v = v.slice(0, 2) + '/' + v.slice(2, 4) + '/' + v.slice(4);
+      else if (v.length > 2) v = v.slice(0, 2) + '/' + v.slice(2);
+      event.target.value = v;
+      dateError.textContent = '';
+      lockTeddy.classList.toggle('alert', v.length > 0);
     });
 
     /* Storage (IndexedDB + localStorage fallback) */
@@ -1243,7 +1283,6 @@
       console.warn('Using localStorage fallback:', error);
       db = null;
     });
-
     function openDatabase() {
       return new Promise((resolve, reject) => {
         if (!('indexedDB' in window)) return reject(new Error('IndexedDB unavailable'));
@@ -1257,15 +1296,13 @@
         request.onerror = () => reject(request.error || new Error('Could not open local database'));
       });
     }
-
     function requestResult(request) {
       return new Promise((resolve, reject) => {
         request.onsuccess = () => resolve(request.result);
         request.onerror = () => reject(request.error || new Error('Database request failed'));
       });
     }
-
-    const lsPrefix = 'ny2027:' + STORAGE_SCOPE + ':';
+    const lsPrefix = 'fw2027:' + STORAGE_SCOPE + ':';
     async function getMeta(key) {
       if (db) {
         const tx = db.transaction(META_STORE, 'readonly');
@@ -1328,33 +1365,152 @@
       }
     }
 
-    /* True Shuffle-Bag Question Rotation (no repeats until full deck seen!) */
+    /* 10-Scene Hinglish Story Journey (Fixed — zero recursion bug!) */
+    function startNewStoryOrder() {
+      sceneOrder = shuffleArray([...storyScenes.keys()]);
+      sceneIdx = 0;
+      journeyFinished = false;
+      renderScene(false);
+    }
+
+    async function renderScene(animateSwap = true) {
+      const s = storyScenes[sceneOrder[sceneIdx]];
+      currentChoice = '';
+      if (animateSwap && shouldAnimate() && sceneTitle.animate) {
+        await Promise.allSettled([
+          sceneTitle.animate([{ opacity: 1, transform: 'translateY(0)' }, { opacity: 0, transform: 'translateY(-8px)' }], { duration: 150, fill: 'forwards' }).finished,
+          sceneEmoji.animate([{ opacity: 1, transform: 'scale(1)' }, { opacity: 0, transform: 'scale(.6) rotate(-20deg)' }], { duration: 150, fill: 'forwards' }).finished
+        ]);
+      }
+
+      scenePhase.textContent = s.phase;
+      sceneCounter.textContent = `${sceneIdx + 1} / ${storyScenes.length}`;
+      sceneEmoji.textContent = s.emoji;
+      sceneTitle.textContent = s.title;
+      sceneStory.textContent = s.story;
+      scenePrompt.textContent = s.prompt;
+      sceneNote.textContent = '';
+      sceneBar.style.width = ((sceneIdx + 1) / storyScenes.length * 100) + '%';
+      sceneInteraction.replaceChildren();
+
+      if (s.choices) {
+        const grid = document.createElement('div');
+        grid.className = 'choice-grid';
+        s.choices.forEach(label => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'choice-btn';
+          btn.textContent = label;
+          btn.addEventListener('click', () => {
+            currentChoice = label;
+            grid.querySelectorAll('.choice-btn').forEach(b => b.classList.toggle('is-selected', b === btn));
+            spawnHeartBurstFrom(btn, ['💗', '✨', '♡']);
+          });
+          grid.appendChild(btn);
+        });
+        sceneInteraction.appendChild(grid);
+      } else {
+        const ta = document.createElement('textarea');
+        ta.id = 'sceneAnswer';
+        ta.className = 'answer-input';
+        ta.maxLength = 1200;
+        ta.placeholder = 'Yahan apna answer likho… 💭';
+        sceneInteraction.appendChild(ta);
+      }
+
+      sceneNextBtn.textContent = sceneIdx === storyScenes.length - 1 ? 'Finish this journey 💞' : 'Save & Next surprise ✨';
+      sceneSkipBtn.hidden = false;
+
+      if (animateSwap && shouldAnimate() && sceneTitle.animate) {
+        sceneTitle.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 280, easing: 'cubic-bezier(.22, 1, .36, 1)', fill: 'forwards' });
+        sceneEmoji.animate([{ opacity: 0, transform: 'scale(.45) rotate(22deg)' }, { opacity: 1, transform: 'scale(1.16)' }, { opacity: 1, transform: 'scale(1)' }], { duration: 360, easing: 'cubic-bezier(.22, 1.28, .36, 1)', fill: 'forwards' });
+      }
+    }
+
+    function showJourneyFinale() {
+      journeyFinished = true;
+      scenePhase.textContent = 'OUR LITTLE FRIENDSHIP WORLD';
+      sceneCounter.textContent = '10 / 10';
+      sceneEmoji.textContent = '🧸🎆💖';
+      sceneTitle.textContent = `Happy New Year 2027, ${FRIEND_NAME}!`;
+      sceneStory.textContent = 'May your year be full of kind people, happy surprises, courage, and unforgettable moments. Thank you for visiting our little friendship wonderland! 💗';
+      scenePrompt.textContent = '';
+      sceneInteraction.replaceChildren();
+      const note = document.createElement('p');
+      note.className = 'hint';
+      note.style.textAlign = 'center';
+      note.textContent = 'Saare saved answers neeche Memory Box mein safely hain. 📮';
+      sceneInteraction.appendChild(note);
+      sceneBar.style.width = '100%';
+      sceneNextBtn.textContent = 'Replay with new shuffled order ↻';
+      sceneSkipBtn.hidden = true;
+      launchFireworksShow();
+      launchConfetti();
+    }
+
+    sceneNextBtn.addEventListener('click', async (event) => {
+      const btn = event.currentTarget;
+      if (journeyFinished) {
+        startNewStoryOrder();
+        showToast('Nayi shuffled journey start hui! ✨');
+        return;
+      }
+      const s = storyScenes[sceneOrder[sceneIdx]];
+      const ta = document.getElementById('sceneAnswer');
+      const ans = (ta ? ta.value.trim() : '') || currentChoice;
+      if (ans) {
+        const memory = {
+          id: (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2),
+          mood: s.phase,
+          question: s.prompt || s.title,
+          emoji: s.emoji,
+          answer: ans,
+          createdAt: Date.now()
+        };
+        await addMemory(memory);
+        lastSavedId = memory.id;
+        await showMemories();
+        spawnHeartBurstFrom(btn, ['💗', '✨', '🎀', '♡']);
+        showToast('Memory saved! 💝');
+      }
+      if (sceneIdx < storyScenes.length - 1) {
+        sceneIdx++;
+        renderScene(true);
+      } else {
+        showJourneyFinale();
+      }
+    });
+
+    sceneSkipBtn.addEventListener('click', () => {
+      if (sceneIdx < storyScenes.length - 1) {
+        sceneIdx++;
+        renderScene(true);
+      } else {
+        startNewStoryOrder();
+      }
+      showToast('Next surprise ready! ✨');
+    });
+
+    /* 36 Shuffle-Bag Bonus Questions */
     async function drawNextQuestion(mood = activeMood) {
       const pool = mood === 'all' ? questions : questions.filter(q => q.mood === mood);
       const validIds = new Set(pool.map(q => q.id));
       const deckKey = 'deck_' + mood;
       const seenKey = 'seenIds_all';
       const lastId = await getMeta('lastQuestionId');
-
       let deck = (await getMeta(deckKey)) || [];
       deck = deck.filter(id => validIds.has(id));
       if (!deck.length) {
         deck = shuffleArray(pool.map(q => q.id));
-        // Avoid immediate back-to-back repeat across reshuffle
-        if (deck.length > 1 && deck[0] === lastId) {
-          [deck[0], deck[deck.length - 1]] = [deck[deck.length - 1], deck[0]];
-        }
+        if (deck.length > 1 && deck[0] === lastId) [deck[0], deck[deck.length - 1]] = [deck[deck.length - 1], deck[0]];
       }
-
       const nextId = deck.shift();
       await putMeta(deckKey, deck);
       await putMeta('lastQuestionId', nextId);
-
       const seen = new Set((await getMeta(seenKey)) || []);
       seen.add(nextId);
       await putMeta(seenKey, [...seen]);
       seenCount.textContent = String(seen.size);
-
       return pool.find(q => q.id === nextId) || pool[0];
     }
 
@@ -1362,258 +1518,61 @@
       const next = await drawNextQuestion(activeMood);
       if (animateSwap && shouldAnimate() && questionText.animate) {
         await Promise.allSettled([
-          questionText.animate(
-            [{ opacity: 1, transform: 'translateY(0)' }, { opacity: 0, transform: 'translateY(-10px)' }],
-            { duration: 160, easing: 'ease-in', fill: 'forwards' }
-          ).finished,
-          questionEmoji.animate(
-            [{ opacity: 1, transform: 'scale(1) rotate(0deg)' }, { opacity: 0, transform: 'scale(.55) rotate(-28deg)' }],
-            { duration: 160, easing: 'ease-in', fill: 'forwards' }
-          ).finished
+          questionText.animate([{ opacity: 1, transform: 'translateY(0)' }, { opacity: 0, transform: 'translateY(-10px)' }], { duration: 160, fill: 'forwards' }).finished,
+          questionEmoji.animate([{ opacity: 1, transform: 'scale(1)' }, { opacity: 0, transform: 'scale(.55) rotate(-26deg)' }], { duration: 160, fill: 'forwards' }).finished
         ]);
       }
-
       currentQuestion = next;
       questionText.textContent = currentQuestion.text;
       questionEmoji.textContent = currentQuestion.emoji;
       questionMoodPill.textContent = currentQuestion.mood;
       answerInput.value = '';
       savedNote.textContent = '';
-
       if (animateSwap && shouldAnimate() && questionText.animate) {
-        questionText.animate(
-          [{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'translateY(0)' }],
-          { duration: 300, easing: 'cubic-bezier(.22, 1, .36, 1)', fill: 'forwards' }
-        );
-        questionEmoji.animate(
-          [{ opacity: 0, transform: 'scale(.4) rotate(26deg)' }, { opacity: 1, transform: 'scale(1.18) rotate(-6deg)' }, { opacity: 1, transform: 'scale(1) rotate(0deg)' }],
-          { duration: 400, easing: 'cubic-bezier(.22, 1.28, .36, 1)', fill: 'forwards' }
-        );
+        questionText.animate([{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 300, easing: 'cubic-bezier(.22, 1, .36, 1)', fill: 'forwards' });
+        questionEmoji.animate([{ opacity: 0, transform: 'scale(.4) rotate(24deg)' }, { opacity: 1, transform: 'scale(1.18)' }, { opacity: 1, transform: 'scale(1)' }], { duration: 380, easing: 'cubic-bezier(.22, 1.28, .36, 1)', fill: 'forwards' });
       }
     }
+
+    /* Mode Tabs */
+    const tabStory = document.getElementById('tabStory');
+    const tabBonus = document.getElementById('tabBonus');
+    const panelStory = document.getElementById('panelStory');
+    const panelBonus = document.getElementById('panelBonus');
+    tabStory.addEventListener('click', () => {
+      tabStory.setAttribute('aria-selected', 'true');
+      tabBonus.setAttribute('aria-selected', 'false');
+      panelStory.hidden = false;
+      panelBonus.hidden = true;
+    });
+    tabBonus.addEventListener('click', async () => {
+      tabStory.setAttribute('aria-selected', 'false');
+      tabBonus.setAttribute('aria-selected', 'true');
+      panelStory.hidden = true;
+      panelBonus.hidden = false;
+      if (!currentQuestion) await setNewQuestion(false);
+    });
 
     /* Mood Filter Chips */
     document.getElementById('moodBar').addEventListener('click', async (event) => {
       const chip = event.target.closest('.mood-chip');
       if (!chip) return;
       activeMood = chip.dataset.mood || 'all';
-      document.querySelectorAll('.mood-chip').forEach(btn => {
-        btn.setAttribute('aria-pressed', btn === chip ? 'true' : 'false');
-      });
+      document.querySelectorAll('.mood-chip').forEach(btn => btn.setAttribute('aria-pressed', btn === chip ? 'true' : 'false'));
       await setNewQuestion(true);
     });
 
-    /* 3D Wish Flip Card */
-    function nextWish() {
-      if (!wishDeck.length) wishDeck = shuffleArray(wishes2027);
-      return wishDeck.pop();
-    }
-    wishFlipBtn.addEventListener('click', () => {
-      const isFlipped = wishFlipBtn.classList.contains('is-flipped');
-      if (!isFlipped) {
-        wishText.textContent = nextWish();
-        wishFlipBtn.classList.add('is-flipped');
-        spawnHeartBurstFrom(wishFlipBtn, ['✨', '🌟', '💗', '✧']);
-      } else {
-        wishFlipBtn.classList.remove('is-flipped');
-        setTimeout(() => { wishText.textContent = nextWish(); }, shouldAnimate() ? 220 : 0);
-      }
-    });
-
-    /* Compliment Jar */
-    function nextSweetNote() {
-      if (!noteDeck.length) noteDeck = shuffleArray(sweetNotes);
-      return noteDeck.pop();
-    }
-    document.getElementById('pullNoteBtn').addEventListener('click', (event) => {
-      const btn = event.currentTarget;
-      jarNote.textContent = nextSweetNote();
-      if (shouldAnimate()) {
-        jarEmoji.classList.remove('wiggle');
-        void jarEmoji.offsetWidth;
-        jarEmoji.classList.add('wiggle');
-        jarNote.animate(
-          [{ opacity: 0, transform: 'translateY(8px) scale(.97)' }, { opacity: 1, transform: 'translateY(0) scale(1)' }],
-          { duration: 300, easing: 'cubic-bezier(.22, 1.25, .36, 1)' }
-        );
-      }
-      spawnHeartBurstFrom(btn, ['💗', '🌸', '✨', '♡']);
-    });
-
-    /* Memory Box rendering (with Copy & animated Delete!) */
-    async function showMemories() {
-      const memories = await getMemories();
-      const prevCount = Number(memoryCount.textContent) || 0;
-      memoryCount.textContent = String(memories.length);
-      if (memories.length > prevCount && shouldAnimate()) {
-        memoryCount.classList.remove('bump');
-        void memoryCount.offsetWidth;
-        memoryCount.classList.add('bump');
-      }
-      memoryList.replaceChildren();
-      if (!memories.length) {
-        const empty = document.createElement('div');
-        empty.className = 'empty';
-        empty.textContent = 'Your first memory is waiting to be written. ♡';
-        memoryList.appendChild(empty);
-        return;
-      }
-      memories.slice(0, 40).forEach(memory => {
-        const item = document.createElement('article');
-        item.className = 'memory-item' + (memory.id === lastSavedId ? ' is-new' : '');
-
-        const top = document.createElement('div');
-        top.className = 'memory-top';
-        const q = document.createElement('div');
-        q.className = 'memory-q';
-        q.textContent = (memory.emoji || '💌') + ' ' + memory.question;
-        top.appendChild(q);
-
-        const a = document.createElement('div');
-        a.className = 'memory-a';
-        a.textContent = memory.answer;
-
-        const foot = document.createElement('div');
-        foot.className = 'memory-foot';
-        const d = document.createElement('div');
-        d.className = 'memory-date';
-        const moodPrefix = memory.mood ? memory.mood + ' · ' : '';
-        d.textContent = moodPrefix + new Date(memory.createdAt).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
-
-        const actions = document.createElement('div');
-        actions.className = 'memory-actions';
-        const copyBtn = document.createElement('button');
-        copyBtn.type = 'button'; copyBtn.className = 'icon-btn'; copyBtn.textContent = 'Copy';
-        copyBtn.addEventListener('click', async () => {
-          const text = `${memory.emoji || '💌'} ${memory.question}\n— ${memory.answer}`;
-          try { await navigator.clipboard.writeText(text); showToast('Memory copied! 📋'); }
-          catch (_) { showToast('Could not copy automatically.'); }
-        });
-        const delBtn = document.createElement('button');
-        delBtn.type = 'button'; delBtn.className = 'icon-btn danger'; delBtn.textContent = 'Delete';
-        delBtn.addEventListener('click', async () => {
-          item.classList.add('is-removing');
-          await new Promise(r => setTimeout(r, shouldAnimate() ? 240 : 0));
-          await deleteMemory(memory.id);
-          savedNote.textContent = '';
-          await showMemories();
-          showToast('Memory removed.');
-        });
-        actions.append(copyBtn, delBtn);
-        foot.append(d, actions);
-
-        item.append(top, a, foot);
-        memoryList.appendChild(item);
-      });
-      if (memories.length > 40) {
-        const more = document.createElement('div');
-        more.className = 'empty';
-        more.textContent = 'Showing the latest 40 memories. Download JSON to keep the full collection.';
-        memoryList.appendChild(more);
-      }
-      applySiblingIndexFallback(memoryList);
-      lastSavedId = null;
-    }
-
-    function showToast(message) {
-      toast.textContent = message;
-      showElement(toast);
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => { hideElement(toast); }, 2700);
-    }
-
-    function launchConfetti() {
-      if (!shouldAnimate()) return;
-      const symbols = ['✦', '♡', '✧', '🎀', '💗', '✨', '🎊'];
-      const colors = ['#ffd0e7', '#ffe6a8', '#d6c1ff', '#ffffff', '#ff9ecb'];
-      for (let i = 0; i < 42; i++) {
-        const piece = document.createElement('span');
-        piece.className = 'confetti';
-        piece.textContent = symbols[Math.floor(Math.random() * symbols.length)];
-        piece.style.left = Math.random() * 100 + 'vw';
-        piece.style.color = colors[Math.floor(Math.random() * colors.length)];
-        piece.style.fontSize = (11 + Math.random() * 13) + 'px';
-        piece.style.setProperty('--drift-x', ((Math.random() - 0.5) * 150) + 'px');
-        piece.style.animationDuration = (2.4 + Math.random() * 2.5) + 's';
-        piece.style.animationDelay = (Math.random() * .55) + 's';
-        document.body.appendChild(piece);
-        setTimeout(() => piece.remove(), 5800);
-      }
-    }
-
-    /* Enter & Lock Flow */
-    async function enterSite() {
-      await dbReady;
-      const visits = (Number(await getMeta('visitCount')) || 0) + 1;
-      await putMeta('visitCount', visits);
-      await putMeta('lastVisitAt', Date.now());
-      document.getElementById('visitCount').textContent = String(visits);
-
-      if (shouldAnimate()) {
-        bearWrap.classList.remove('cheer');
-        void bearWrap.offsetWidth;
-        bearWrap.classList.add('cheer');
-        await new Promise(r => setTimeout(r, 380));
-      }
-
-      await hideElement(gate);
-      showElement(content);
-      await setNewQuestion(false);
-      await showMemories();
-      launchFireworksShow();
-      launchConfetti();
-      content.scrollIntoView({ behavior: shouldAnimate() ? 'smooth' : 'auto', block: 'start' });
-    }
-
-    unlockForm.addEventListener('submit', async (event) => {
-      event.preventDefault();
-      dateError.textContent = '';
-      const entered = digitsOnly(friendDate.value);
-      if (ACCEPTED_DATE_DIGITS.has(entered)) {
-        friendDate.blur();
-        await enterSite();
-      } else {
-        dateError.textContent = 'Not quite, bestie! Try our special date in DD/MM/YYYY format.\u00a0💗';
-        if (shouldAnimate()) {
-          gate.classList.remove('shake');
-          void gate.offsetWidth;
-          gate.classList.add('shake');
-        }
-        friendDate.focus();
-      }
-    });
-
-    friendDate.addEventListener('input', () => {
-      dateError.textContent = '';
-      bearWrap.classList.toggle('alert', friendDate.value.trim().length > 0);
-    });
-
-    document.getElementById('popFireworksBtn').addEventListener('click', () => {
-      if (!shouldAnimate()) { showToast('Turn on motion in the top bar to watch fireworks! 🎆'); return; }
-      launchFireworksShow();
-      launchConfetti();
-    });
-    document.getElementById('lockAgainBtn').addEventListener('click', async () => {
-      await hideElement(content);
-      showElement(gate);
-      friendDate.value = '';
-      bearWrap.classList.remove('alert', 'cheer');
-      window.scrollTo({ top: 0, behavior: shouldAnimate() ? 'smooth' : 'auto' });
-    });
-
+    /* Bonus Save & Next */
     document.getElementById('saveAnswer').addEventListener('click', async (event) => {
       const saveBtn = event.currentTarget;
       const answer = answerInput.value.trim();
-      if (!answer) { showToast('Write a little answer first, bestie. 💌'); answerInput.focus(); return; }
+      if (!answer) { showToast('Pehle ek pyaara sa answer likho, bestie! 💌'); answerInput.focus(); return; }
       if (!currentQuestion) return;
       const memory = {
         id: (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2),
-        questionId: currentQuestion.id,
-        mood: currentQuestion.mood,
-        question: currentQuestion.text,
-        emoji: currentQuestion.emoji,
-        answer,
-        createdAt: Date.now()
+        questionId: currentQuestion.id, mood: currentQuestion.mood,
+        question: currentQuestion.text, emoji: currentQuestion.emoji,
+        answer, createdAt: Date.now()
       };
       try {
         await addMemory(memory);
@@ -1628,54 +1587,154 @@
         showToast('Could not save this memory. Please check your browser storage settings.');
       }
     });
-
     document.getElementById('nextQuestion').addEventListener('click', async () => {
       await setNewQuestion(true);
       showToast('A fresh question just for you! ✨');
     });
 
+    /* 3D Wish Card & Compliment Jar */
+    function nextWish() { if (!wishDeck.length) wishDeck = shuffleArray(wishes2027); return wishDeck.pop(); }
+    wishFlipBtn.addEventListener('click', () => {
+      if (!wishFlipBtn.classList.contains('is-flipped')) {
+        wishText.textContent = nextWish();
+        wishFlipBtn.classList.add('is-flipped');
+        spawnHeartBurstFrom(wishFlipBtn, ['✨', '🌟', '💗', '✧']);
+      } else {
+        wishFlipBtn.classList.remove('is-flipped');
+        setTimeout(() => { wishText.textContent = nextWish(); }, shouldAnimate() ? 220 : 0);
+      }
+    });
+    function nextSweetNote() { if (!noteDeck.length) noteDeck = shuffleArray(sweetNotes); return noteDeck.pop(); }
+    document.getElementById('pullNoteBtn').addEventListener('click', (event) => {
+      const btn = event.currentTarget;
+      jarNote.textContent = nextSweetNote();
+      if (shouldAnimate()) {
+        jarEmoji.classList.remove('wiggle'); void jarEmoji.offsetWidth; jarEmoji.classList.add('wiggle');
+        jarNote.animate([{ opacity: 0, transform: 'translateY(8px) scale(.97)' }, { opacity: 1, transform: 'translateY(0) scale(1)' }], { duration: 300, easing: 'cubic-bezier(.22, 1.25, .36, 1)' });
+      }
+      spawnHeartBurstFrom(btn, ['💗', '🌸', '✨', '♡']);
+    });
+
+    /* Memory Box */
+    async function showMemories() {
+      const memories = await getMemories();
+      const prevCount = Number(memoryCount.textContent) || 0;
+      memoryCount.textContent = String(memories.length);
+      if (memories.length > prevCount && shouldAnimate()) {
+        memoryCount.classList.remove('bump'); void memoryCount.offsetWidth; memoryCount.classList.add('bump');
+      }
+      memoryList.replaceChildren();
+      if (!memories.length) {
+        const empty = document.createElement('div');
+        empty.className = 'empty';
+        empty.textContent = 'Your first memory is waiting to be written. ♡';
+        memoryList.appendChild(empty);
+        return;
+      }
+      memories.slice(0, 40).forEach(memory => {
+        const item = document.createElement('article');
+        item.className = 'memory-item' + (memory.id === lastSavedId ? ' is-new' : '');
+        const q = document.createElement('div'); q.className = 'memory-q'; q.textContent = (memory.emoji || '💌') + ' ' + memory.question;
+        const a = document.createElement('div'); a.className = 'memory-a'; a.textContent = memory.answer;
+        const foot = document.createElement('div'); foot.className = 'memory-foot';
+        const d = document.createElement('div'); d.className = 'memory-date';
+        d.textContent = (memory.mood ? memory.mood + ' · ' : '') + new Date(memory.createdAt).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
+        const actions = document.createElement('div'); actions.className = 'memory-actions';
+        const copyBtn = document.createElement('button'); copyBtn.type = 'button'; copyBtn.className = 'icon-btn'; copyBtn.textContent = 'Copy';
+        copyBtn.addEventListener('click', async () => {
+          try { await navigator.clipboard.writeText(`${memory.emoji || '💌'} ${memory.question}\n— ${memory.answer}`); showToast('Memory copied! 📋'); }
+          catch (_) { showToast('Could not copy automatically.'); }
+        });
+        const delBtn = document.createElement('button'); delBtn.type = 'button'; delBtn.className = 'icon-btn danger'; delBtn.textContent = 'Delete';
+        delBtn.addEventListener('click', async () => {
+          item.classList.add('is-removing');
+          await new Promise(r => setTimeout(r, shouldAnimate() ? 240 : 0));
+          await deleteMemory(memory.id);
+          savedNote.textContent = '';
+          sceneNote.textContent = '';
+          await showMemories();
+          showToast('Memory removed.');
+        });
+        actions.append(copyBtn, delBtn);
+        foot.append(d, actions);
+        item.append(q, a, foot);
+        memoryList.appendChild(item);
+      });
+      if (memories.length > 40) {
+        const more = document.createElement('div'); more.className = 'empty';
+        more.textContent = 'Showing the latest 40 memories. Download JSON to keep the full collection.';
+        memoryList.appendChild(more);
+      }
+      applySiblingIndexFallback(memoryList);
+      lastSavedId = null;
+    }
+
+    /* Unlock Form */
+    document.getElementById('unlockForm').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      dateError.textContent = '';
+      const entered = digitsOnly(friendDate.value);
+      if (ACCEPTED_DATE_DIGITS.has(entered)) {
+        friendDate.blur();
+        await dbReady;
+        const visits = (Number(await getMeta('visitCount')) || 0) + 1;
+        await putMeta('visitCount', visits);
+        await putMeta('lastVisitAt', Date.now());
+        document.getElementById('visitCount').textContent = String(visits);
+        const seen = (await getMeta('seenIds_all')) || [];
+        seenCount.textContent = String(seen.length);
+        if (shouldAnimate()) {
+          lockTeddy.classList.remove('cheer'); void lockTeddy.offsetWidth; lockTeddy.classList.add('cheer');
+          await new Promise(r => setTimeout(r, 340));
+        }
+        await goToStep('content');
+        startNewStoryOrder();
+        await showMemories();
+        launchFireworksShow();
+        launchConfetti();
+      } else {
+        dateError.textContent = 'Date match nahi hui! Ek baar phir DD/MM/YYYY format mein try karo.\u00a0💗';
+        if (shouldAnimate()) {
+          steps.lock.classList.remove('shake'); void steps.lock.offsetWidth; steps.lock.classList.add('shake');
+        }
+        friendDate.focus();
+      }
+    });
+
+    /* Wonderland Actions */
+    document.getElementById('popFireworksBtn').addEventListener('click', () => {
+      if (!shouldAnimate()) { showToast('Turn on motion in the top bar to watch fireworks! 🎆'); return; }
+      launchFireworksShow(); launchConfetti();
+    });
+    document.getElementById('replayIntroBtn').addEventListener('click', () => goToStep('welcome'));
+    document.getElementById('lockAgainBtn').addEventListener('click', () => {
+      friendDate.value = ''; lockTeddy.classList.remove('alert', 'cheer'); goToStep('lock');
+    });
     document.getElementById('clearMemories').addEventListener('click', async () => {
-      const okay = window.confirm('Delete all saved answers from this browser? This cannot be undone.');
-      if (!okay) return;
+      if (!window.confirm('Delete all saved answers from this browser? This cannot be undone.')) return;
       await clearAllMemories();
+      savedNote.textContent = ''; sceneNote.textContent = '';
       await showMemories();
       showToast('Memory box cleared.');
     });
-
     document.getElementById('exportMemories').addEventListener('click', async () => {
       const memories = await getMemories();
       if (!memories.length) { showToast('There are no saved memories to download yet.'); return; }
-      const data = {
-        title: `${FRIEND_NAME}'s Friendship Memories · New Year 2027`,
-        exportedAt: new Date().toISOString(),
-        memories
-      };
-      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const blob = new Blob([JSON.stringify({ title: `${FRIEND_NAME}'s Friendship Memories · 2027`, exportedAt: new Date().toISOString(), memories }, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
-      link.href = url;
-      link.download = `${FRIEND_NAME.toLowerCase().replace(/[^a-z0-9]/g, '') || 'friendship'}-memories-2027.json`;
+      link.href = url; link.download = `${FRIEND_NAME.toLowerCase().replace(/[^a-z0-9]/g, '') || 'friendship'}-memories-2027.json`;
       document.body.appendChild(link); link.click(); link.remove();
       URL.revokeObjectURL(url);
       showToast('Your memory file is ready. Keep it safe! 📮');
     });
 
-    /* Share button */
+    /* Share Button */
     document.getElementById('shareBtn').addEventListener('click', async () => {
-      const shareData = {
-        title: `For ${FRIEND_NAME} · New Year 2027`,
-        text: `A little animated New Year 2027 friendship surprise for ${FRIEND_NAME}! ✨`,
-        url: window.location.href
-      };
-      if (navigator.share) {
-        try { await navigator.share(shareData); return; } catch (_) { /* cancelled or fallback */ }
-      }
-      try {
-        await navigator.clipboard.writeText(window.location.href);
-        showToast('Link copied! Send it to your bestie 💌');
-      } catch (_) {
-        showToast('Copy the URL from your address bar to share! ✨');
-      }
+      const shareData = { title: `For ${FRIEND_NAME} · Friendship Wonderland 2027`, text: `Ek chhota sa New Year 2027 friendship surprise for ${FRIEND_NAME}! 🧸✨`, url: window.location.href };
+      if (navigator.share) { try { await navigator.share(shareData); return; } catch (_) {} }
+      try { await navigator.clipboard.writeText(window.location.href); showToast('Link copied! Send it to your bestie 💌'); }
+      catch (_) { showToast('Copy the URL from your address bar to share! ✨'); }
     });
 
     /* Customize Dialog ("Make yours") */
@@ -1686,34 +1745,23 @@
     const generatedUrlText = document.getElementById('generatedUrlText');
     let latestCustomUrl = '';
 
-    openCustomBtn.addEventListener('click', () => {
-      customResult.hidden = true;
-      customDialog.showModal();
-    });
+    openCustomBtn.addEventListener('click', () => { customResult.hidden = true; customDialog.showModal(); });
     closeCustomDialog.addEventListener('click', () => closeTopLayer(customDialog));
-    customDialog.addEventListener('cancel', (event) => {
-      event.preventDefault();
-      closeTopLayer(customDialog);
-    });
+    customDialog.addEventListener('cancel', (event) => { event.preventDefault(); closeTopLayer(customDialog); });
     if (!('closedBy' in HTMLDialogElement.prototype)) {
       customDialog.addEventListener('click', (event) => {
         if (event.target !== customDialog) return;
         const rect = customDialog.getBoundingClientRect();
-        const inside = rect.top <= event.clientY && event.clientY <= rect.top + rect.height &&
-                       rect.left <= event.clientX && event.clientX <= rect.left + rect.width;
+        const inside = rect.top <= event.clientY && event.clientY <= rect.top + rect.height && rect.left <= event.clientX && event.clientX <= rect.left + rect.width;
         if (!inside) closeTopLayer(customDialog);
       });
     }
-
     customForm.addEventListener('submit', (event) => {
       event.preventDefault();
       const name = sanitizeText(document.getElementById('customName').value, 28);
       const dateRaw = sanitizeText(document.getElementById('customDate').value, 12);
       const hint = sanitizeText(document.getElementById('customHint').value, 90);
-      if (!name || digitsOnly(dateRaw).length < 6) {
-        showToast('Please enter a name and valid DD/MM/YYYY date. 💌');
-        return;
-      }
+      if (!name || digitsOnly(dateRaw).length < 6) { showToast('Please enter a name and valid DD/MM/YYYY date. 💌'); return; }
       const url = new URL(window.location.href);
       url.search = '';
       url.searchParams.set('name', name);
@@ -1724,7 +1772,6 @@
       customResult.hidden = false;
       showToast('Your custom surprise link is ready! ✨');
     });
-
     document.getElementById('copyCustomLink').addEventListener('click', async () => {
       if (!latestCustomUrl) return;
       try { await navigator.clipboard.writeText(latestCustomUrl); showToast('Custom link copied! 💌'); }

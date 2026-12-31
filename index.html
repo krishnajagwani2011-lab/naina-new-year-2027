@@ -58,7 +58,15 @@
     @media (prefers-reduced-motion: no-preference) {
       body::before { animation: twinkle 4.8s ease-in-out infinite alternate; }
     }
-    body::after { background: linear-gradient(180deg, transparent 58%, rgba(14,8,35,.32)); }
+    body::after {
+      background:
+        linear-gradient(115deg, transparent 20%, rgba(255,200,233,.045) 45%, transparent 70%),
+        linear-gradient(180deg, transparent 58%, rgba(14,8,35,.32));
+      background-size: 220% 100%, 100% 100%;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      body::after { animation: luxShine 13s ease-in-out infinite; }
+    }
 
     /* Drifting aurora orbs */
     .aurora-layer { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
@@ -174,6 +182,10 @@
       100% { box-shadow: 0 0 0 12px rgba(255,174,216,0); border-color: rgba(255,255,255,.14); }
     }
     @keyframes countPop { 0% { transform: scale(1); } 45% { transform: scale(1.36); color: #ffe6a1; } 100% { transform: scale(1); } }
+    @keyframes luxShine {
+      0%, 55% { background-position: 180% 0, 0 0; }
+      100% { background-position: -30% 0, 0 0; }
+    }
 
     html[data-motion="paused"] *,
     html[data-motion="paused"] *::before,
@@ -227,13 +239,18 @@
 
     /* Glass Cards */
     .glass-card {
-      position: relative; overflow: hidden; border: 1px solid var(--glass-border); border-radius: 28px;
-      background: linear-gradient(145deg, rgba(255,255,255,.155), rgba(255,255,255,.068));
-      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); box-shadow: var(--shadow);
+      position: relative; overflow: hidden; border: 1px solid rgba(255,228,243,.26); border-radius: 28px;
+      background: linear-gradient(145deg, rgba(255,255,255,.16), rgba(255,255,255,.065) 68%);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 28px 90px rgba(9, 3, 18, .50), inset 0 1px 0 rgba(255,255,255,.24);
     }
     .glass-card::before {
       content: ""; position: absolute; inset: 0; pointer-events: none;
-      background: linear-gradient(125deg, rgba(255,255,255,.13), transparent 36%, transparent 64%, rgba(255,208,236,.07));
+      background: linear-gradient(125deg, rgba(255,255,255,.14), transparent 36%, transparent 64%, rgba(255,208,236,.08));
+    }
+    .glass-card::after {
+      content: ""; position: absolute; inset: 8px; border: 1px solid rgba(255,255,255,.065);
+      border-radius: 21px; pointer-events: none;
     }
 
     /* Discrete display transition + @starting-style */
@@ -330,7 +347,7 @@
     }
     .primary-btn:hover::after { transform: translateX(115%); }
     .primary-btn:hover, .secondary-btn:hover, .choice-btn:hover { transform: translateY(-2px); filter: brightness(1.05); }
-    .primary-btn:active, .secondary-btn:active, .choice-btn:active { transform: translateY(0) scale(.97); }
+    .primary-btn:active, .secondary-btn:active, .choice-btn:active { transform: translateY(0) scale(.97); filter: brightness(1.12); }
     .secondary-btn { color: #fff2fb; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.22); border-radius: 999px; padding: 13px 22px; font-size: 14px; }
     .actions { display: flex; gap: 11px; justify-content: center; flex-wrap: wrap; margin-top: 12px; position: relative; }
     .actions.full .primary-btn { width: 100%; }
@@ -527,6 +544,39 @@
     .tiny-note { text-align: center; color: rgba(236,222,255,.6); font-size: 11px; margin-top: 8px; }
 
     /* Customize Dialog */
+    /* Deluxe Friendship Timeline inside modal */
+    .timeline-list { position: relative; display: grid; gap: 11px; margin: 14px 0 16px; padding-left: 20px; text-align: left; }
+    .timeline-list::before {
+      content: ""; position: absolute; left: 6px; top: 10px; bottom: 10px; width: 2px; border-radius: 99px;
+      background: linear-gradient(180deg, rgba(255,158,203,.85), rgba(255,228,161,.78), rgba(201,169,255,.78));
+    }
+    .timeline-item {
+      position: relative; padding: 12px 14px; border-radius: 16px;
+      border: 1px solid rgba(255,228,243,.20);
+      background: linear-gradient(145deg, rgba(255,255,255,.11), rgba(20,12,49,.28));
+      transition: transform .24s var(--ease-spring), border-color .2s ease;
+    }
+    .timeline-item:hover { transform: translateX(4px); border-color: rgba(255,228,161,.45); }
+    .timeline-item::before {
+      content: ""; position: absolute; left: -18.5px; top: 17px; width: 10px; height: 10px; border-radius: 50%;
+      background: linear-gradient(135deg, #ffd4e8, #ffe4a1);
+      box-shadow: 0 0 10px rgba(255,196,228,.8);
+    }
+    .timeline-item b { display: block; font-size: 13.5px; color: #ffeaf6; margin-bottom: 3px; }
+    .timeline-item p { margin: 0 !important; font-size: 12.5px !important; line-height: 1.5 !important; color: var(--muted) !important; }
+    @media (prefers-reduced-motion: no-preference) {
+      dialog.custom-dialog[open] .timeline-item {
+        --stagger-time: 0.08s;
+        animation: memorySlideIn .45s var(--ease-smooth) both;
+        animation-delay: calc(var(--sibling-index, 1) * var(--stagger-time));
+      }
+      @supports (animation-delay: calc(sibling-index() * 0.1s)) {
+        dialog.custom-dialog[open] .timeline-item {
+          animation-delay: calc(sibling-index() * var(--stagger-time));
+        }
+      }
+    }
+
     dialog.custom-dialog {
       width: min(calc(100% - 28px), 460px); border: 1px solid rgba(255,255,255,.26); border-radius: 26px;
       padding: 24px 22px 22px; color: var(--ink);
@@ -636,6 +686,7 @@
       <div class="actions">
         <button class="primary-btn" id="yesBtn" type="button">YES, bilkul! 💖</button>
         <button class="secondary-btn" id="noBtn" type="button">NO 🙈</button>
+        <button class="secondary-btn" id="timelineWelcomeBtn" type="button">Our timeline 📖</button>
       </div>
       <p class="sky-tip">Tip: Teddy par tap karo hug ke liye · Khali aasman par tap karo fireworks ke liye 🎆</p>
     </section>
@@ -704,6 +755,7 @@
             <span class="stat">🃏 Seen: <strong id="seenCount">0</strong>/<strong id="totalQuestionsCount">36</strong></span>
           </div>
           <div class="welcome-actions">
+            <button id="timelineBtn" class="chip-btn" type="button">📖 Our timeline</button>
             <button id="secretNoteBtn" class="chip-btn" type="button">💌 Secret note</button>
             <button id="jumpVaultBtn" class="chip-btn" type="button">📮 Memory vault</button>
             <button id="popFireworksBtn" class="chip-btn" type="button">🎆 Pop fireworks</button>
@@ -838,6 +890,38 @@
       <div class="tiny-note">Anyone can create their own personalized link using “✨ Make yours” above!</div>
     </footer>
   </main>
+
+  <dialog id="timelineDialog" class="custom-dialog" closedby="any" aria-labelledby="timelineDialogTitle">
+    <div class="dialog-head">
+      <div>
+        <span class="pill pill-gold" style="margin-bottom:6px">OUR LITTLE TIMELINE</span>
+        <h2 id="timelineDialogTitle">A friendship story in chapters ✨</h2>
+      </div>
+      <button id="closeTimelineDialog" class="dialog-close" type="button" aria-label="Close timeline">×</button>
+    </div>
+    <div class="dialog-body">
+      <p>Ek pyaari si dosti ki kahani — har chapter ke saath naye moments aur nayi yaadein. 💗</p>
+      <div class="timeline-list" id="timelineList">
+        <div class="timeline-item">
+          <b>🌷 Chapter 1 · The Beginning</b>
+          <p>Woh special din jahan se humari dosti ki kahani shuru hui — ek yaadgaar starting point.</p>
+        </div>
+        <div class="timeline-item">
+          <b>🦋 Chapter 2 · Growing Memories</b>
+          <p>Chhoti-chhoti baatein, learning, laughter aur dosti ko samajhne ka ek khoobsurat chapter.</p>
+        </div>
+        <div class="timeline-item">
+          <b>🌙 Chapter 3 · Stronger Understanding</b>
+          <p>Har friendship mein ups and downs aate hain. Respect aur honest conversations hamesha important rehte hain.</p>
+        </div>
+        <div class="timeline-item">
+          <b>🎆 Chapter 4 · 2027 — A Fresh Chapter</b>
+          <p>Naye saal mein naye dreams, achhe moments aur dher saari khushiyon ki wishes.</p>
+        </div>
+      </div>
+      <button id="timelineBackBtn" class="primary-btn" type="button" style="width:100%">Back to friendship 💞</button>
+    </div>
+  </dialog>
 
   <dialog id="secretNoteDialog" class="custom-dialog" closedby="any" aria-labelledby="secretNoteTitle">
     <div class="dialog-head">
@@ -1122,6 +1206,7 @@
     let journeyFinished = false;
     let isRenderingScene = false;
     const secretNoteDialog = document.getElementById('secretNoteDialog');
+    const timelineDialog = document.getElementById('timelineDialog');
     let currentChoice = '';
     let currentQuestion = null;
     let activeMood = 'all';
@@ -1142,6 +1227,7 @@
     }
     applySiblingIndexFallback(document.getElementById('hero'));
     applySiblingIndexFallback(steps.content);
+    applySiblingIndexFallback(document.getElementById('timelineList'));
 
     /* Feature-detect discrete display transitions (Firefox fallback) */
     let supportsDisplayTransition;
@@ -1311,7 +1397,7 @@
 
     /* Click/tap open night sky for mini firework */
     document.addEventListener('pointerdown', (event) => {
-      if (customDialog.open || secretNoteDialog.open) return;
+      if (customDialog.open || secretNoteDialog.open || timelineDialog.open) return;
       if (event.target.closest('button, input, textarea, a, label, dialog, .glass-card, .flip-card')) return;
       spawnBurst(event.clientX, event.clientY, 24);
     });
@@ -1939,6 +2025,17 @@
     document.getElementById('secretNoteCloseBtn').addEventListener('click', () => closeTopLayer(secretNoteDialog));
     secretNoteDialog.addEventListener('cancel', (event) => { event.preventDefault(); closeTopLayer(secretNoteDialog); });
     setupLightDismiss(secretNoteDialog);
+
+    function openTimeline(event) {
+      spawnHeartBurstFrom(event.currentTarget, ['📖', '💗', '✨', '🌷']);
+      timelineDialog.showModal();
+    }
+    document.getElementById('timelineWelcomeBtn').addEventListener('click', openTimeline);
+    document.getElementById('timelineBtn').addEventListener('click', openTimeline);
+    document.getElementById('closeTimelineDialog').addEventListener('click', () => closeTopLayer(timelineDialog));
+    document.getElementById('timelineBackBtn').addEventListener('click', () => closeTopLayer(timelineDialog));
+    timelineDialog.addEventListener('cancel', (event) => { event.preventDefault(); closeTopLayer(timelineDialog); });
+    setupLightDismiss(timelineDialog);
 
     document.getElementById('jumpVaultBtn').addEventListener('click', () => {
       document.getElementById('memoryVault').scrollIntoView({ behavior: shouldAnimate() ? 'smooth' : 'auto', block: 'start' });

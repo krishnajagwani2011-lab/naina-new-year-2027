@@ -15,6 +15,8 @@ An animated, dreamy New Year 2027 Hinglish friendship surprise website — made 
 - **Two Switchable Modes**:
   1. **📖 Story Journey (10 Scenes)**: Shuffled 10-scene Hinglish friendship journey with choice rounds, progress bar, zero-bug replay, double-click transition guard, and auto-save to Memory Box.
   2. **🃏 Bonus Questions (36)**: Shuffle-bag deck across `Memory`, `Laughs`, `2027 Wish`, and `Heartfelt` moods — no repeats until you've seen all 36!
+- **Deluxe Visual Polish**: Diagonal background shimmer sweep, double-layered frosted glass card borders with top specular highlights, and tactile button press feedback.
+- **Our Friendship Timeline (`📖 Our timeline`)**: Glowing vertical 4-chapter friendship story modal accessible from both the Welcome screen and Wonderland — completely spoiler-free with staggered chapter animations.
 - **Secret Note Modal (`💌 Secret note`)**: Heartfelt Hinglish note displayed in an animated modal dialog with the teddy photo and light dismiss — without overwriting the active question!
 - **Pre-Seeded Starter Memories**: Warm friendship starter notes load on the very first visit so the Memory Box already feels cozy (editable/deletable anytime, stays cleared if you delete them).
 - **3D Flip 2027 Wish Card** (16 wishes) & **Compliment Jar** (18 sweet reminders)

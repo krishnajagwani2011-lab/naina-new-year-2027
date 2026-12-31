@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#21133f" />
+  <meta name="description" content="A little New Year 2027 friendship surprise for Naina." />
+  <title>For Naina · New Year 2027</title>
+  <style>
+    :root {
+      --ink: #fff9ff;
+      --muted: #d9cde9;
+      --pink: #ff9ecb;
+      --pink-deep: #ff6eae;
+      --lavender: #c9a9ff;
+      --gold: #ffe4a1;
+      --glass: rgba(255,255,255,.105);
+      --glass-border: rgba(255,255,255,.20);
+      --shadow: 0 22px 70px rgba(8, 4, 24, .38);
+      --ease-spring: cubic-bezier(.22, 1.25, .36, 1);
+      --ease-smooth: cubic-bezier(.22, 1, .36, 1);
+    }
+    * { box-sizing: border-box; }
+    html { min-height: 100%; }
+    @media (prefers-reduced-motion: no-preference) {
+      html { scroll-behavior: smooth; }
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      font-family: ui-rounded, "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(circle at 12% 15%, rgba(255,149,197,.28), transparent 28%),
+        radial-gradient(circle at 88% 20%, rgba(159,124,255,.30), transparent 30%),
+        radial-gradient(circle at 50% 100%, rgba(65,42,130,.70), transparent 48%),
+        linear-gradient(135deg, #160f35 0%, #34205e 48%, #6c366f 100%);
+      background-attachment: fixed;
+      overflow-x: hidden;
+    }
+
+    /* Ambient starfield & vignette */
+    body::before, body::after {
+      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    }
+    body::before {
+      opacity: .68;
+      background-image:
+        radial-gradient(2px 2px at 20px 30px, #fff 98%, transparent),
+        radial-gradient(1.5px 1.5px at 90px 110px, #ffe4fa 98%, transparent),
+        radial-gradient(2px 2px at 170px 70px, #fff0b8 98%, transparent),
+        radial-gradient(1px 1px at 230px 180px, #fff 98%, transparent),
+        radial-gradient(1.5px 1.5px at 130px 20px, #e9d7ff 98%, transparent);
+      background-size: 260px 220px;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      body::before {
+        animation: twinkle 4.8s ease-in-out infinite alternate;
+      }
+    }
+    body::after {
+      background: linear-gradient(180deg, transparent 58%, rgba(14,8,35,.28));
+    }
+
+    /* Soft drifting aurora orbs */
+    .aurora-layer {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(58px);
+      opacity: .34;
+      will-change: transform;
+    }
+    .orb-1 {
+      width: min(55vw, 420px);
+      height: min(55vw, 420px);
+      top: -90px;
+      left: -80px;
+      background: radial-gradient(circle, rgba(255,140,200,.8), transparent 70%);
+    }
+    .orb-2 {
+      width: min(58vw, 460px);
+      height: min(58vw, 460px);
+      top: 22%;
+      right: -120px;
+      background: radial-gradient(circle, rgba(160,126,255,.78), transparent 70%);
+    }
+    .orb-3 {
+      width: min(52vw, 390px);
+      height: min(52vw, 390px);
+      bottom: -110px;
+      left: 24%;
+      background: radial-gradient(circle, rgba(255,222,150,.5), transparent 70%);
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .orb-1 { animation: orbDriftA 18s ease-in-out infinite alternate; }
+      .orb-2 { animation: orbDriftB 22s ease-in-out infinite alternate; }
+      .orb-3 { animation: orbDriftC 20s ease-in-out infinite alternate; }
+    }
+
+    /* Fireworks canvas */
+    #fxCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 15;
+    }
+
+    /* Floating sparkles & shooting stars */
+    .sparkle-field { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 1; }
+    .sparkle {
+      position: absolute;
+      color: rgba(255,255,255,.8);
+      opacity: .6;
+      filter: drop-shadow(0 0 8px rgba(255,220,255,.8));
+      will-change: transform, opacity;
+    }
+    .sparkle:nth-child(1) { left: 7%; top: 24%; font-size: 17px; }
+    .sparkle:nth-child(2) { left: 88%; top: 34%; font-size: 22px; }
+    .sparkle:nth-child(3) { left: 16%; top: 76%; font-size: 13px; }
+    .sparkle:nth-child(4) { left: 78%; top: 82%; font-size: 16px; }
+    .sparkle:nth-child(5) { left: 49%; top: 8%; font-size: 13px; }
+    .sparkle:nth-child(6) { left: 92%; top: 14%; font-size: 14px; color: #ffe8a8; }
+    .sparkle:nth-child(7) { left: 11%; top: 52%; font-size: 15px; color: #ffb7da; }
+    .sparkle:nth-child(8) { left: 66%; top: 59%; font-size: 12px; color: #e2cbff; }
+    .sparkle:nth-child(9) { left: 32%; top: 88%; font-size: 16px; color: #ffcee5; }
+    .sparkle:nth-child(10) { left: 36%; top: 17%; font-size: 11px; color: #fff0bd; }
+    @media (prefers-reduced-motion: no-preference) {
+      .sparkle { animation: drift ease-in-out infinite; }
+      .sparkle:nth-child(1) { animation-duration: 13s; }
+      .sparkle:nth-child(2) { animation-duration: 17s; animation-delay: -3s; }
+      .sparkle:nth-child(3) { animation-duration: 19s; animation-delay: -6s; }
+      .sparkle:nth-child(4) { animation-duration: 15s; animation-delay: -2s; }
+      .sparkle:nth-child(5) { animation-duration: 21s; animation-delay: -9s; }
+      .sparkle:nth-child(6) { animation-duration: 14s; animation-delay: -4s; }
+      .sparkle:nth-child(7) { animation-duration: 16s; animation-delay: -7s; }
+      .sparkle:nth-child(8) { animation-duration: 18s; animation-delay: -1s; }
+      .sparkle:nth-child(9) { animation-duration: 15s; animation-delay: -5s; }
+      .sparkle:nth-child(10) { animation-duration: 20s; animation-delay: -8s; }
+    }
+
+    .shooting-star {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 110px;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,232,200,.85), #fff);
+      filter: drop-shadow(0 0 6px rgba(255,236,184,.9));
+      opacity: 0;
+      transform-origin: right center;
+      pointer-events: none;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .shooting-star.s1 {
+        top: 12%;
+        left: 72%;
+        animation: shoot 9.5s linear infinite;
+        animation-delay: 1.8s;
+      }
+      .shooting-star.s2 {
+        top: 28%;
+        left: 86%;
+        width: 85px;
+        animation: shoot 12.5s linear infinite;
+        animation-delay: 6.2s;
+      }
+    }
+
+    /* Keyframes */
+    @keyframes twinkle { from { opacity: .38; } to { opacity: .88; } }
+    @keyframes orbDriftA {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(55px, 45px) scale(1.12); }
+    }
+    @keyframes orbDriftB {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-60px, 50px) scale(1.08); }
+    }
+    @keyframes orbDriftC {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(40px, -45px) scale(1.15); }
+    }
+    @keyframes drift {
+      0% { transform: translate3d(0, 22px, 0) rotate(0deg) scale(.92); opacity: .35; }
+      50% { transform: translate3d(10px, -24px, 0) rotate(24deg) scale(1.14); opacity: .92; }
+      100% { transform: translate3d(0, 22px, 0) rotate(0deg) scale(.92); opacity: .35; }
+    }
+    @keyframes shoot {
+      0%, 82% { opacity: 0; transform: translate3d(0, 0, 0) rotate(-32deg) scaleX(.3); }
+      85% { opacity: .95; }
+      95% { opacity: 0; transform: translate3d(-440px, 275px, 0) rotate(-32deg) scaleX(1.1); }
+      100% { opacity: 0; transform: translate3d(-440px, 275px, 0) rotate(-32deg) scaleX(.3); }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(-2.5deg); }
+      50% { transform: translateY(-11px) rotate(3.2deg); }
+    }
+    @keyframes heroFadeUp {
+      from { opacity: 0; transform: translateY(18px) scale(.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes goldShimmer {
+      0% { background-position: -180% center; }
+      100% { background-position: 180% center; }
+    }
+    @keyframes wiggle {
+      0%, 100% { transform: rotate(-7deg); }
+      50% { transform: rotate(7deg); }
+    }
+    @keyframes bearFloat {
+      0%, 100% { transform: translateY(0) rotate(-1.5deg); }
+      50% { transform: translateY(-8px) rotate(1.5deg); }
+    }
+    @keyframes bearBlink {
+      0%, 44%, 48%, 92%, 96%, 100% { transform: scaleY(1); }
+      46%, 94% { transform: scaleY(.1); }
+    }
+    @keyframes heartBeat {
+      0%, 100% { transform: scale(1); }
+      14% { transform: scale(1.16); }
+      28% { transform: scale(1); }
+      42% { transform: scale(1.11); }
+      60% { transform: scale(1); }
+    }
+    @keyframes earWiggleL {
+      0%, 75%, 100% { transform: rotate(0deg); }
+      82% { transform: rotate(-8deg); }
+      90% { transform: rotate(4deg); }
+    }
+    @keyframes earWiggleR {
+      0%, 75%, 100% { transform: rotate(0deg); }
+      82% { transform: rotate(8deg); }
+      90% { transform: rotate(-4deg); }
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      18% { transform: translateX(-9px) rotate(-.8deg); }
+      36% { transform: translateX(8px) rotate(.8deg); }
+      54% { transform: translateX(-6px); }
+      72% { transform: translateX(4px); }
+    }
+    @keyframes bearCheer {
+      0% { transform: translateY(0) scale(1); }
+      30% { transform: translateY(-18px) scale(1.08) rotate(-5deg); }
+      60% { transform: translateY(-6px) scale(1.04) rotate(5deg); }
+      100% { transform: translateY(0) scale(1); }
+    }
+    @keyframes confettiFall {
+      0% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: .95; }
+      100% { transform: translate3d(var(--drift-x, 24px), 112vh, 0) rotate(720deg); opacity: .08; }
+    }
+    @keyframes burstHeart {
+      0% { opacity: 1; transform: translate(-50%, -50%) scale(.5); }
+      100% { opacity: 0; transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.25) rotate(var(--rot)); }
+    }
+    @keyframes memorySlideIn {
+      from { opacity: 0; transform: translateY(14px) scale(.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes newGlow {
+      0% { box-shadow: 0 0 0 0 rgba(255,174,216,.52); border-color: rgba(255,198,228,.7); }
+      100% { box-shadow: 0 0 0 12px rgba(255,174,216,0); border-color: rgba(255,255,255,.13); }
+    }
+    @keyframes countPop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.38); color: #ffe6a1; }
+      100% { transform: scale(1); }
+    }
+
+    /* Pause all ambient & continuous motion when user clicks Pause */
+    html[data-motion="paused"] *,
+    html[data-motion="paused"] *::before,
+    html[data-motion="paused"] *::after {
+      animation-play-state: paused !important;
+    }
+    html[data-motion="paused"] .shooting-star {
+      opacity: 0 !important;
+    }
+
+    /* Layout & Chrome */
+    .page { position: relative; z-index: 2; width: min(100% - 28px, 760px); margin: 0 auto; padding: 26px 0 48px; }
+    .topline { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin: 2px 2px 22px; }
+    .brand { display: flex; align-items: center; gap: 9px; color: #f8eaff; font-size: 12px; letter-spacing: .13em; text-transform: uppercase; font-weight: 800; }
+    .brand-mark { width: 30px; height: 30px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.25); border-radius: 11px; background: rgba(255,255,255,.11); font-size: 16px; }
+    @media (prefers-reduced-motion: no-preference) {
+      .brand-mark { animation: heartBeat 3.6s ease-in-out infinite; }
+    }
+    .topline-actions { display: flex; align-items: center; gap: 8px; }
+    .motion-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      border: 1px solid rgba(255,255,255,.22);
+      background: rgba(255,255,255,.09);
+      color: #f9ecff;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .04em;
+      transition: background .2s ease, border-color .2s ease, transform .18s var(--ease-spring);
+    }
+    .motion-toggle:hover { background: rgba(255,255,255,.16); border-color: rgba(255,214,236,.45); }
+    .motion-toggle:focus-visible, .primary-btn:focus-visible, .secondary-btn:focus-visible, .text-btn:focus-visible {
+      outline: 2px solid #ffd4ea;
+      outline-offset: 2px;
+    }
+    .year-chip { border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.09); padding: 8px 13px; border-radius: 999px; color: #ffe6f5; font-size: 12px; letter-spacing: .08em; font-weight: 800; }
+
+    /* Hero */
+    .hero { text-align: center; padding: 8px 12px 18px; }
+    @media (prefers-reduced-motion: no-preference) {
+      .hero > * {
+        --stagger-time: 0.08s;
+        animation: heroFadeUp .7s var(--ease-smooth) both;
+        animation-delay: calc(var(--sibling-index, 1) * var(--stagger-time));
+      }
+      @supports (animation-delay: calc(sibling-index() * 0.1s)) {
+        .hero > * {
+          animation-delay: calc(sibling-index() * var(--stagger-time));
+        }
+      }
+    }
+    .eyebrow { color: #ffd8ee; text-transform: uppercase; font-size: 11px; letter-spacing: .25em; font-weight: 800; }
+    h1 { margin: 9px 0 6px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(39px, 9vw, 67px); line-height: .99; letter-spacing: -.045em; text-shadow: 0 7px 35px rgba(255,128,194,.28); }
+    h1 .year {
+      display: block;
+      color: var(--gold);
+      font-style: italic;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      h1 .year {
+        background: linear-gradient(105deg, #ffe4a1 20%, #fffaf0 48%, #ffd2e8 68%, #ffe4a1 88%);
+        background-size: 240% auto;
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        animation: goldShimmer 5.5s linear infinite;
+      }
+    }
+    .hero-sub { max-width: 470px; margin: 13px auto 0; color: var(--muted); font-size: 14px; line-height: 1.65; }
+    .decor-row { display: flex; justify-content: center; align-items: center; gap: 14px; margin: 18px auto 9px; }
+    .deco {
+      font-size: clamp(24px, 6vw, 35px);
+      display: inline-block;
+      cursor: default;
+      filter: drop-shadow(0 7px 12px rgba(0,0,0,.22));
+      transition: transform .28s var(--ease-spring);
+    }
+    .deco:nth-child(2) { font-size: clamp(34px, 7.5vw, 44px); }
+    .deco:hover { transform: translateY(-8px) scale(1.2) rotate(8deg); }
+    @media (prefers-reduced-motion: no-preference) {
+      .deco { animation: float 4s ease-in-out infinite; }
+      .deco:nth-child(2) { animation-delay: .45s; }
+      .deco:nth-child(3) { animation-delay: .9s; }
+      .deco:nth-child(4) { animation-delay: 1.3s; }
+    }
+
+    /* Glass Cards */
+    .glass-card {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--glass-border);
+      border-radius: 27px;
+      background: linear-gradient(145deg, rgba(255,255,255,.155), rgba(255,255,255,.068));
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: var(--shadow);
+    }
+    .glass-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(125deg, rgba(255,255,255,.12), transparent 36%, transparent 64%, rgba(255,208,236,.07));
+    }
+
+    /* Discrete display transition + @starting-style for Gate & Content */
+    .panel-transition {
+      opacity: 1;
+      translate: 0 0;
+      scale: 1;
+      transition:
+        display,
+        opacity ease-out,
+        translate var(--ease-smooth),
+        scale var(--ease-smooth);
+      transition-duration: .46s;
+      transition-behavior: allow-discrete;
+    }
+    @starting-style {
+      .panel-transition {
+        opacity: 0;
+        translate: 0 22px;
+        scale: .975;
+      }
+    }
+    .panel-transition:where([hidden], [data-closing]) {
+      opacity: 0;
+      translate: 0 -16px;
+      scale: .97;
+    }
+    .panel-transition[hidden] {
+      display: none !important;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .panel-transition {
+        translate: none;
+        scale: none;
+        transition-duration: .15s;
+      }
+      @starting-style {
+        .panel-transition {
+          translate: none;
+          scale: none;
+        }
+      }
+      .panel-transition:where([hidden], [data-closing]) {
+        translate: none;
+        scale: none;
+      }
+    }
+
+    /* Gate Card & Bear */
+    .gate-card { max-width: 510px; margin: 6px auto 0; padding: 27px clamp(20px, 5vw, 36px) 29px; text-align: center; }
+    .gate-card.shake { animation: shake .45s ease both; }
+    .bear {
+      width: 108px;
+      height: 108px;
+      margin: 0 auto 10px;
+      position: relative;
+      display: grid;
+      place-items: center;
+      transition: transform .3s var(--ease-spring);
+    }
+    .bear.alert { transform: translateY(-4px) scale(1.05) rotate(-4deg); }
+    .bear.cheer { animation: bearCheer .65s var(--ease-spring) both; }
+    @media (prefers-reduced-motion: no-preference) {
+      .bear { animation: bearFloat 3.6s ease-in-out infinite; }
+      .bear-eye { transform-box: fill-box; transform-origin: center; animation: bearBlink 4.8s ease-in-out infinite; }
+      .bear-heart { transform-box: fill-box; transform-origin: center; animation: heartBeat 2s ease-in-out infinite; }
+      .bear-ear-l { transform-box: fill-box; transform-origin: 70% 80%; animation: earWiggleL 5.4s ease-in-out infinite; }
+      .bear-ear-r { transform-box: fill-box; transform-origin: 30% 80%; animation: earWiggleR 5.4s ease-in-out infinite; }
+    }
+    .bear svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 12px 16px rgba(0,0,0,.22)); }
+
+    .gate-card h2, .question-card h2 { font-family: Georgia, serif; font-size: 28px; margin: 5px 0 8px; position: relative; }
+    .gate-card p, .question-card p { color: var(--muted); line-height: 1.65; font-size: 14px; margin: 0 auto 18px; max-width: 410px; position: relative; }
+    .date-label { display: block; text-align: left; margin: 0 0 8px 3px; color: #ffe9f6; font-weight: 750; font-size: 12px; letter-spacing: .04em; position: relative; }
+    .date-input, .answer-input {
+      width: 100%; border: 1px solid rgba(255,255,255,.24); outline: none; border-radius: 15px;
+      background: rgba(20,12,49,.35); color: white; padding: 15px 16px; font: inherit; font-size: 16px;
+      position: relative;
+      transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+    .date-input::placeholder, .answer-input::placeholder { color: rgba(255,255,255,.5); }
+    .date-input:focus, .answer-input:focus { border-color: #ffb9db; box-shadow: 0 0 0 4px rgba(255,158,203,.15); background: rgba(20,12,49,.54); }
+
+    /* Buttons with subtle sheen */
+    .primary-btn, .secondary-btn, .text-btn {
+      border: 0; cursor: pointer; font: inherit; font-weight: 800; position: relative; overflow: hidden;
+      transition: transform .22s var(--ease-spring), filter .2s ease, background .2s ease, box-shadow .2s ease;
+    }
+    .primary-btn {
+      color: #4e2449;
+      background: linear-gradient(100deg, #ffd4e8, #ffe6ad);
+      border-radius: 15px;
+      padding: 14px 20px;
+      box-shadow: 0 9px 24px rgba(255,151,195,.22);
+    }
+    .primary-btn::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 25%, rgba(255,255,255,.55) 50%, transparent 75%);
+      transform: translateX(-115%);
+      transition: transform .65s var(--ease-smooth);
+      pointer-events: none;
+    }
+    .primary-btn:hover::after {
+      transform: translateX(115%);
+    }
+    .primary-btn:hover, .secondary-btn:hover { transform: translateY(-2px); filter: brightness(1.04); }
+    .primary-btn:hover { box-shadow: 0 12px 28px rgba(255,151,195,.32); }
+    .primary-btn:active, .secondary-btn:active { transform: translateY(0) scale(.97); }
+    .gate-card .primary-btn { width: 100%; margin-top: 13px; }
+    .hint { font-size: 11px !important; margin: 12px 0 0 !important; color: rgba(242,226,255,.72) !important; }
+    .error { min-height: 20px; color: #ffd1d9; font-size: 12px; margin: 9px 0 0; font-weight: 700; position: relative; }
+
+    /* Unlocked Wonderland */
+    @media (prefers-reduced-motion: no-preference) {
+      .content:not([hidden]) > .glass-card {
+        --stagger-time: 0.1s;
+        animation: heroFadeUp .65s var(--ease-smooth) both;
+        animation-delay: calc(var(--sibling-index, 1) * var(--stagger-time));
+      }
+      @supports (animation-delay: calc(sibling-index() * 0.1s)) {
+        .content:not([hidden]) > .glass-card {
+          animation-delay: calc(sibling-index() * var(--stagger-time));
+        }
+      }
+    }
+    .welcome-strip { text-align: center; padding: 19px 16px 17px; margin: 0 auto 17px; }
+    .welcome-strip .tiny { color: #ffdaef; text-transform: uppercase; letter-spacing: .19em; font-size: 10px; font-weight: 800; position: relative; }
+    .welcome-strip h2 { font-family: Georgia, serif; font-size: clamp(27px, 6vw, 39px); margin: 6px 0 8px; position: relative; }
+    .welcome-strip p { color: var(--muted); margin: 0; font-size: 13px; position: relative; }
+    .stats { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin: 15px 0 0; position: relative; }
+    .stat { padding: 8px 13px; border-radius: 999px; color: #ffeaf6; font-size: 12px; border: 1px solid rgba(255,255,255,.17); background: rgba(255,255,255,.08); }
+    .stat strong { display: inline-block; }
+    .stat strong.bump { animation: countPop .48s var(--ease-spring); }
+
+    .question-card { padding: 23px clamp(18px, 4vw, 30px) 25px; }
+    .question-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; position: relative; }
+    .pill { background: rgba(255,211,231,.13); border: 1px solid rgba(255,211,231,.24); color: #ffdced; border-radius: 999px; padding: 7px 11px; font-size: 10px; text-transform: uppercase; letter-spacing: .12em; font-weight: 800; }
+    .question-emoji { font-size: 28px; display: inline-block; }
+    @media (prefers-reduced-motion: no-preference) {
+      .question-emoji { animation: wiggle 3.2s ease-in-out infinite; }
+    }
+    .question-card h2 { margin: 0 0 7px; font-size: 25px; }
+    .question-text { font-size: clamp(17px, 4vw, 21px) !important; color: white !important; font-weight: 700; line-height: 1.45 !important; margin: 5px 0 15px !important; }
+    .answer-input { min-height: 108px; resize: vertical; font-size: 14px; line-height: 1.55; }
+    .button-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 13px; position: relative; }
+    .button-row .primary-btn { flex: 1 1 180px; }
+    .secondary-btn { color: #fff2fb; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.20); border-radius: 15px; padding: 13px 16px; flex: 1 1 140px; }
+    .saved-note { min-height: 18px; margin: 10px 2px 0; color: #ffe7a9; font-size: 12px; font-weight: 700; position: relative; }
+
+    /* Memory Box */
+    .vault { margin-top: 17px; padding: 21px clamp(17px, 4vw, 26px); }
+    .vault-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 13px; position: relative; }
+    .vault h3 { margin: 0; font-family: Georgia, serif; font-size: 22px; }
+    .vault-count { font-size: 12px; color: #ffe0ef; }
+    .memory-list { display: grid; gap: 10px; position: relative; }
+    .memory-item {
+      padding: 13px 14px;
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: 15px;
+      background: rgba(20,12,49,.26);
+      transition: transform .22s var(--ease-spring), border-color .2s ease, background .2s ease;
+    }
+    .memory-item:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255,204,231,.35);
+      background: rgba(28,17,64,.38);
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .memory-item {
+        --stagger-time: 0.055s;
+        animation: memorySlideIn .45s var(--ease-smooth) both;
+        animation-delay: calc(var(--sibling-index, 1) * var(--stagger-time));
+      }
+      @supports (animation-delay: calc(sibling-index() * 0.1s)) {
+        .memory-item {
+          animation-delay: calc(sibling-index() * var(--stagger-time));
+        }
+      }
+      .memory-item.is-new {
+        animation: memorySlideIn .48s var(--ease-spring) both, newGlow 1.1s ease-out both;
+        animation-delay: 0s;
+      }
+    }
+    .memory-q { color: #ffcee5; font-size: 12px; font-weight: 800; margin-bottom: 5px; }
+    .memory-a { font-size: 13.5px; line-height: 1.55; color: #fff9ff; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .memory-date { margin-top: 7px; font-size: 11px; color: rgba(238,222,255,.62); }
+    .empty { color: rgba(238,222,255,.68); font-size: 12px; text-align: center; padding: 14px 5px; }
+    .footer { text-align: center; color: rgba(238,222,255,.72); font-size: 12px; line-height: 1.65; padding: 24px 10px 0; }
+    .footer strong { color: #ffe0ef; }
+    .small-actions { display: flex; justify-content: center; align-items: center; gap: 16px; margin-top: 12px; position: relative; }
+    .text-btn { background: transparent; color: rgba(255,233,247,.76); text-decoration: underline; text-underline-offset: 3px; font-size: 11px; padding: 4px; }
+    .text-btn:hover { color: #fff; }
+    .tiny-note { text-align: center; color: rgba(236,222,255,.58); font-size: 11px; margin-top: 10px; }
+
+    /* Confetti & Heart Bursts */
+    .confetti {
+      position: fixed;
+      top: -22px;
+      z-index: 20;
+      opacity: .92;
+      pointer-events: none;
+      animation: confettiFall linear forwards;
+    }
+    .heart-burst {
+      position: fixed;
+      z-index: 28;
+      pointer-events: none;
+      font-size: 16px;
+      animation: burstHeart .78s var(--ease-smooth) forwards;
+    }
+
+    /* Toast with @starting-style & discrete display transition */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%);
+      translate: 0 0;
+      scale: 1;
+      opacity: 1;
+      z-index: 30;
+      max-width: calc(100% - 30px);
+      padding: 12px 18px;
+      border: 1px solid rgba(255,255,255,.22);
+      background: rgba(31,17,60,.94);
+      backdrop-filter: blur(12px);
+      border-radius: 14px;
+      color: white;
+      font-size: 13px;
+      box-shadow: var(--shadow);
+      text-align: center;
+      transition:
+        display,
+        opacity ease-out,
+        translate var(--ease-spring),
+        scale var(--ease-spring);
+      transition-duration: .28s;
+      transition-behavior: allow-discrete;
+    }
+    @starting-style {
+      .toast {
+        opacity: 0;
+        translate: 0 16px;
+        scale: .94;
+      }
+    }
+    .toast:where([hidden], [data-closing]) {
+      opacity: 0;
+      translate: 0 12px;
+      scale: .95;
+    }
+    .toast[hidden] {
+      display: none !important;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .toast { translate: none; scale: none; transition-duration: .12s; }
+      @starting-style { .toast { translate: none; scale: none; } }
+      .toast:where([hidden], [data-closing]) { translate: none; scale: none; }
+    }
+
+    @media (max-width: 480px) {
+      .page { width: min(100% - 20px, 760px); padding-top: 17px; }
+      .topline { margin-bottom: 14px; }
+      .hero { padding-bottom: 12px; }
+      .hero-sub { font-size: 13px; }
+      .gate-card { padding-top: 22px; }
+      .question-card { padding-top: 19px; }
+      .vault-head { align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="aurora-layer" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <div class="sparkle-field" aria-hidden="true">
+    <span class="sparkle">✦</span><span class="sparkle">✧</span><span class="sparkle">✦</span><span class="sparkle">✧</span><span class="sparkle">✦</span>
+    <span class="sparkle">⋆</span><span class="sparkle">♡</span><span class="sparkle">✧</span><span class="sparkle">♡</span><span class="sparkle">✦</span>
+    <span class="shooting-star s1"></span>
+    <span class="shooting-star s2"></span>
+  </div>
+
+  <canvas id="fxCanvas" aria-hidden="true"></canvas>
+
+  <main class="page">
+    <header class="topline">
+      <div class="brand"><span class="brand-mark">♡</span> little friendship corner</div>
+      <div class="topline-actions">
+        <button id="motionToggle" class="motion-toggle" type="button">⏸ Pause motion</button>
+        <div class="year-chip">✦ 2027 EDITION ✦</div>
+      </div>
+    </header>
+
+    <section class="hero" id="hero">
+      <div class="eyebrow">A tiny surprise, made with love</div>
+      <h1>Happy New Year <span class="year">2027!</span></h1>
+      <p class="hero-sub">For Naina — because some friendships deserve their own little magical corner. May this year bring you endless giggles, good memories and lovely surprises. ✨</p>
+      <div class="decor-row" aria-hidden="true">
+        <span class="deco">🎀</span><span class="deco">🧸</span><span class="deco">💗</span><span class="deco">🎁</span>
+      </div>
+    </section>
+
+    <section id="gate" class="glass-card gate-card panel-transition">
+      <div class="bear" id="bearWrap" aria-label="Cute teddy bear" role="img">
+        <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="60" cy="109" rx="39" ry="7" fill="#1b1038" opacity=".24"/>
+          <g class="bear-ear-l">
+            <circle cx="29" cy="30" r="17" fill="#b97855"/>
+            <circle cx="29" cy="30" r="9" fill="#f1b99a"/>
+          </g>
+          <g class="bear-ear-r">
+            <circle cx="91" cy="30" r="17" fill="#b97855"/>
+            <circle cx="91" cy="30" r="9" fill="#f1b99a"/>
+          </g>
+          <ellipse cx="60" cy="65" rx="39" ry="40" fill="#d69a72"/>
+          <ellipse cx="60" cy="79" rx="24" ry="22" fill="#f4c9a8"/>
+          <ellipse class="bear-eye" cx="45" cy="57" rx="4" ry="5" fill="#3a2440"/>
+          <ellipse class="bear-eye" cx="75" cy="57" rx="4" ry="5" fill="#3a2440"/>
+          <circle cx="43.8" cy="55.2" r="1.3" fill="#fff" opacity=".85"/>
+          <circle cx="73.8" cy="55.2" r="1.3" fill="#fff" opacity=".85"/>
+          <ellipse cx="60" cy="68" rx="7" ry="5" fill="#654052"/>
+          <path d="M54 75 Q60 82 66 75" fill="none" stroke="#654052" stroke-width="2.5" stroke-linecap="round"/>
+          <ellipse cx="40" cy="68" rx="7" ry="4" fill="#ef9cab" opacity=".72"/>
+          <ellipse cx="80" cy="68" rx="7" ry="4" fill="#ef9cab" opacity=".72"/>
+          <path d="M45 30 Q60 17 75 30 Q66 41 60 37 Q54 41 45 30Z" fill="#ff79ae"/>
+          <circle cx="60" cy="31" r="5" fill="#ffd1e4"/>
+          <path d="M30 92 Q18 99 30 104 Q42 108 48 96" fill="#d69a72"/>
+          <path d="M90 92 Q102 99 90 104 Q78 108 72 96" fill="#d69a72"/>
+          <path d="M49 99 Q60 108 71 99" fill="none" stroke="#b97855" stroke-width="2" stroke-linecap="round"/>
+          <path class="bear-heart" d="M60 92 C48 81 36 94 60 108 C84 94 72 81 60 92Z" fill="#ff78ad"/>
+        </svg>
+      </div>
+      <h2>Wait, bestie! 💌</h2>
+      <p>This little gift is locked with one special date. Enter the day our friendship began to open your surprise.</p>
+      <form id="unlockForm" autocomplete="off">
+        <label class="date-label" for="friendDate">OUR FRIENDSHIP DATE</label>
+        <input id="friendDate" class="date-input" type="text" inputmode="numeric" placeholder="DD/MM/YYYY  ·  10/04/2024" maxlength="10" aria-describedby="dateHint dateError" />
+        <button class="primary-btn" type="submit">Unlock your surprise ✨</button>
+        <div id="dateError" class="error" role="alert"></div>
+      </form>
+      <p class="hint" id="dateHint">Hint: Think of our special day — 10 April 2024. ♡</p>
+    </section>
+
+    <section id="content" class="content panel-transition" hidden>
+      <div class="glass-card welcome-strip">
+        <div class="tiny">you made it in, bestie!</div>
+        <h2>Naina's Friendship Wonderland 🧸</h2>
+        <p>A new visit, a new question, and another little memory to keep.</p>
+        <div class="stats">
+          <span class="stat">🎀 Visits: <strong id="visitCount">1</strong></span>
+          <span class="stat">💌 Saved memories: <strong id="memoryCount">0</strong></span>
+        </div>
+      </div>
+
+      <section class="glass-card question-card" aria-labelledby="questionHeading">
+        <div class="question-top"><span class="pill">bestie question of the visit</span><span class="question-emoji" id="questionEmoji">💗</span></div>
+        <h2 id="questionHeading">A little question for you…</h2>
+        <p class="question-text" id="questionText">Loading your surprise question…</p>
+        <label class="date-label" for="answerInput">YOUR ANSWER</label>
+        <textarea id="answerInput" class="answer-input" placeholder="Write whatever is in your heart… 💭" maxlength="1200"></textarea>
+        <div class="button-row">
+          <button id="saveAnswer" class="primary-btn" type="button">Save this memory 💝</button>
+          <button id="nextQuestion" class="secondary-btn" type="button">Another question ↗</button>
+        </div>
+        <div id="savedNote" class="saved-note" aria-live="polite"></div>
+      </section>
+
+      <section class="glass-card vault">
+        <div class="vault-head">
+          <div><h3>Our little memory box 📮</h3><div class="vault-count">Your saved answers stay here on this browser.</div></div>
+          <span aria-hidden="true" style="font-size:25px">💞</span>
+        </div>
+        <div id="memoryList" class="memory-list"><div class="empty">Your first memory is waiting to be written. ♡</div></div>
+        <div class="small-actions"><button id="exportMemories" class="text-btn" type="button">Download memories</button><button id="clearMemories" class="text-btn" type="button">Clear saved memories</button></div>
+      </section>
+    </section>
+
+    <footer class="footer">
+      Made for <strong>Naina</strong>, with a little sparkle and a lot of friendship. 💗<br />
+      Here's to more laughter, silly talks and beautiful memories in 2027.
+      <div class="tiny-note">A little corner of the internet, just for our friendship. ✨</div>
+    </footer>
+  </main>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <script>
+    /* ---------------------------------------------------------------
+       NAINA'S NEW YEAR 2027 SITE (Animated Edition)
+       Storage: IndexedDB (local browser database), with localStorage
+       fallback. This is device/browser storage, not a cloud database.
+       --------------------------------------------------------------- */
+    const ACCEPTED_DATE_DIGITS = new Set(['10042024', '1042024']); // 10/04/2024 or 10/4/2024
+    const DB_NAME = 'NainaFriendship2027';
+    const DB_VERSION = 1;
+    const META_STORE = 'meta';
+    const MEMORY_STORE = 'memories';
+
+    const questions = [
+      { id: 'q01', emoji: '🥹', text: 'What is one moment from our friendship that still makes you smile?' },
+      { id: 'q02', emoji: '😂', text: 'What is the funniest thing we have ever done or talked about?' },
+      { id: 'q03', emoji: '🧸', text: 'If our friendship were a teddy bear, what would you name it?' },
+      { id: 'q04', emoji: '💌', text: 'What is one thing you wish we do together in 2027?' },
+      { id: 'q05', emoji: '🌷', text: 'What is one little thing about our friendship that you never want to change?' },
+      { id: 'q06', emoji: '🎬', text: 'If our friendship were a movie, what would its title be?' },
+      { id: 'q07', emoji: '🍫', text: 'Which snack or treat feels most like our friendship, and why?' },
+      { id: 'q08', emoji: '✨', text: 'Describe our friendship in just three words.' },
+      { id: 'q09', emoji: '🎡', text: 'What would our perfect bestie day look like from morning to night?' },
+      { id: 'q10', emoji: '💗', text: 'What is something you wanted to tell me but never found the right moment?' },
+      { id: 'q11', emoji: '📸', text: 'Which memory of us would you put in a photo frame forever?' },
+      { id: 'q12', emoji: '🌙', text: 'What is your favourite kind of late-night conversation with me?' },
+      { id: 'q13', emoji: '🪄', text: 'If you could make one friendship wish for 2027, what would it be?' },
+      { id: 'q14', emoji: '🎀', text: 'What nickname would you give our friendship duo?' },
+      { id: 'q15', emoji: '🫶', text: 'When did you feel that we had become really good friends?' },
+      { id: 'q16', emoji: '🌈', text: 'What is one new thing you would love for us to try together?' },
+      { id: 'q17', emoji: '🕰️', text: 'If we could relive one day of our friendship, which day would you choose?' },
+      { id: 'q18', emoji: '💫', text: 'What song, colour or place reminds you of our friendship?' },
+      { id: 'q19', emoji: '🐻', text: 'Choose one: a teddy-bear hug, a silly dance, or a long gossip session. Why?' },
+      { id: 'q20', emoji: '🎁', text: 'What is one surprise that would make your New Year feel extra special?' },
+      { id: 'q21', emoji: '☁️', text: 'What is something small that can instantly make your day better?' },
+      { id: 'q22', emoji: '💐', text: 'What do you appreciate most about having a friend to talk to?' },
+      { id: 'q23', emoji: '🪷', text: 'What is one lesson our friendship has taught you?' },
+      { id: 'q24', emoji: '🥳', text: 'Complete this sentence: “2027 will be our year to…”' }
+    ];
+
+    const gate = document.getElementById('gate');
+    const bearWrap = document.getElementById('bearWrap');
+    const content = document.getElementById('content');
+    const unlockForm = document.getElementById('unlockForm');
+    const friendDate = document.getElementById('friendDate');
+    const dateError = document.getElementById('dateError');
+    const questionText = document.getElementById('questionText');
+    const questionEmoji = document.getElementById('questionEmoji');
+    const answerInput = document.getElementById('answerInput');
+    const savedNote = document.getElementById('savedNote');
+    const memoryList = document.getElementById('memoryList');
+    const memoryCount = document.getElementById('memoryCount');
+    const toast = document.getElementById('toast');
+    const motionToggle = document.getElementById('motionToggle');
+    const fxCanvas = document.getElementById('fxCanvas');
+
+    let db = null;
+    let currentQuestion = null;
+    let toastTimer = null;
+    let motionPaused = false;
+    let lastSavedId = null;
+
+    const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    function shouldAnimate() {
+      return !motionPaused && !reducedMotionQuery.matches;
+    }
+
+    /* Fallback sibling-index for browsers without CSS sibling-index() */
+    const supportsSiblingIndex = CSS.supports?.('animation-delay: calc(sibling-index() * 0.1s)');
+    function applySiblingIndexFallback(container) {
+      if (supportsSiblingIndex || !container) return;
+      [...container.children].forEach((el, idx) => {
+        el.style.setProperty('--sibling-index', idx + 1);
+      });
+    }
+    applySiblingIndexFallback(document.getElementById('hero'));
+    applySiblingIndexFallback(content);
+
+    /* Feature-detect discrete display transitions (Firefox fallback) */
+    let supportsDisplayTransition;
+    function canTransitionDisplay() {
+      if (supportsDisplayTransition !== undefined) return supportsDisplayTransition;
+      if (!window.CSS?.supports?.('transition-behavior', 'allow-discrete') || !document.body) {
+        return false;
+      }
+      const probe = document.createElement('div');
+      probe.style.cssText = 'transition: display 1s allow-discrete !important; display: block;';
+      document.body.appendChild(probe);
+      getComputedStyle(probe).display;
+      probe.style.display = 'none';
+      supportsDisplayTransition = getComputedStyle(probe).display === 'block';
+      probe.remove();
+      return supportsDisplayTransition;
+    }
+
+    async function hideElement(el) {
+      if (el.hidden) return;
+      if (canTransitionDisplay()) {
+        el.hidden = true;
+      } else {
+        el.setAttribute('data-closing', '');
+      }
+      const animations = el.getAnimations();
+      if (animations.length > 0) {
+        await Promise.race([
+          Promise.allSettled(animations.map(a => a.finished)),
+          new Promise(r => setTimeout(r, 700))
+        ]);
+      }
+      if (el.hasAttribute('data-closing')) {
+        el.removeAttribute('data-closing');
+        el.hidden = true;
+      }
+    }
+
+    function showElement(el) {
+      el.removeAttribute('data-closing');
+      el.hidden = false;
+    }
+
+    /* Motion Pause / Play control */
+    function updateMotionButton() {
+      if (motionPaused) {
+        document.documentElement.dataset.motion = 'paused';
+        motionToggle.textContent = '▶ Play motion';
+      } else {
+        delete document.documentElement.dataset.motion;
+        motionToggle.textContent = '⏸ Pause motion';
+      }
+    }
+    motionToggle.addEventListener('click', () => {
+      motionPaused = !motionPaused;
+      updateMotionButton();
+      if (motionPaused) stopFireworks();
+    });
+
+    /* Subtle canvas firework sparkles on unlock */
+    const fxCtx = fxCanvas.getContext('2d');
+    let fxParticles = [];
+    let fxRafId = null;
+
+    function resizeFxCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      fxCanvas.width = Math.floor(window.innerWidth * dpr);
+      fxCanvas.height = Math.floor(window.innerHeight * dpr);
+      fxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resizeFxCanvas();
+    window.addEventListener('resize', resizeFxCanvas);
+
+    function spawnBurst(x, y, count = 34) {
+      const palette = ['#ffd4ea', '#ffe6a3', '#d5bfff', '#ffffff', '#ff8bc4'];
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
+        const speed = 1.6 + Math.random() * 4.4;
+        fxParticles.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 0.6,
+          size: 1.8 + Math.random() * 2.6,
+          alpha: 1,
+          decay: 0.014 + Math.random() * 0.015,
+          color: palette[Math.floor(Math.random() * palette.length)]
+        });
+      }
+      if (!fxRafId) fxRafId = requestAnimationFrame(tickFireworks);
+    }
+
+    function tickFireworks() {
+      fxCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      if (!shouldAnimate()) {
+        stopFireworks();
+        return;
+      }
+      fxParticles = fxParticles.filter(p => p.alpha > 0.02);
+      for (const p of fxParticles) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.055;
+        p.vx *= 0.985;
+        p.alpha -= p.decay;
+        fxCtx.globalAlpha = Math.max(p.alpha, 0);
+        fxCtx.fillStyle = p.color;
+        fxCtx.beginPath();
+        fxCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        fxCtx.fill();
+      }
+      fxCtx.globalAlpha = 1;
+      if (fxParticles.length > 0) {
+        fxRafId = requestAnimationFrame(tickFireworks);
+      } else {
+        fxRafId = null;
+      }
+    }
+
+    function stopFireworks() {
+      fxParticles = [];
+      if (fxRafId) {
+        cancelAnimationFrame(fxRafId);
+        fxRafId = null;
+      }
+      fxCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    }
+
+    function launchFireworksShow() {
+      if (!shouldAnimate()) return;
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      spawnBurst(w * 0.25, h * 0.26, 32);
+      setTimeout(() => shouldAnimate() && spawnBurst(w * 0.74, h * 0.22, 36), 300);
+      setTimeout(() => shouldAnimate() && spawnBurst(w * 0.5, h * 0.18, 42), 620);
+    }
+
+    function spawnHeartBurstFrom(el) {
+      if (!shouldAnimate()) return;
+      const rect = el.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const symbols = ['💗', '✦', '♡', '🎀', '✨'];
+      for (let i = 0; i < 12; i++) {
+        const angle = (Math.PI * 2 * i) / 12 + (Math.random() - 0.5) * 0.4;
+        const dist = 48 + Math.random() * 52;
+        const span = document.createElement('span');
+        span.className = 'heart-burst';
+        span.textContent = symbols[i % symbols.length];
+        span.style.left = cx + 'px';
+        span.style.top = cy + 'px';
+        span.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
+        span.style.setProperty('--ty', (Math.sin(angle) * dist - 18) + 'px');
+        span.style.setProperty('--rot', ((Math.random() - 0.5) * 50) + 'deg');
+        document.body.appendChild(span);
+        setTimeout(() => span.remove(), 820);
+      }
+    }
+
+    /* Storage (IndexedDB + localStorage fallback) */
+    const dbReady = openDatabase().then(database => { db = database; }).catch(error => {
+      console.warn('Using localStorage fallback:', error);
+      db = null;
+    });
+
+    function openDatabase() {
+      return new Promise((resolve, reject) => {
+        if (!('indexedDB' in window)) return reject(new Error('IndexedDB unavailable'));
+        const request = indexedDB.open(DB_NAME, DB_VERSION);
+        request.onupgradeneeded = () => {
+          const database = request.result;
+          if (!database.objectStoreNames.contains(META_STORE)) database.createObjectStore(META_STORE, { keyPath: 'key' });
+          if (!database.objectStoreNames.contains(MEMORY_STORE)) database.createObjectStore(MEMORY_STORE, { keyPath: 'id' });
+        };
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error || new Error('Could not open local database'));
+      });
+    }
+
+    function requestResult(request) {
+      return new Promise((resolve, reject) => {
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error || new Error('Database request failed'));
+      });
+    }
+
+    async function getMeta(key) {
+      if (db) {
+        const tx = db.transaction(META_STORE, 'readonly');
+        const row = await requestResult(tx.objectStore(META_STORE).get(key));
+        return row ? row.value : undefined;
+      }
+      try { const raw = localStorage.getItem('naina2027:meta:' + key); return raw === null ? undefined : JSON.parse(raw); }
+      catch (_) { return undefined; }
+    }
+
+    async function putMeta(key, value) {
+      if (db) {
+        const tx = db.transaction(META_STORE, 'readwrite');
+        await requestResult(tx.objectStore(META_STORE).put({ key, value }));
+        return;
+      }
+      localStorage.setItem('naina2027:meta:' + key, JSON.stringify(value));
+    }
+
+    async function addMemory(memory) {
+      if (db) {
+        const tx = db.transaction(MEMORY_STORE, 'readwrite');
+        await requestResult(tx.objectStore(MEMORY_STORE).put(memory));
+        return;
+      }
+      localStorage.setItem('naina2027:memory:' + memory.id, JSON.stringify(memory));
+    }
+
+    async function getMemories() {
+      if (db) {
+        const tx = db.transaction(MEMORY_STORE, 'readonly');
+        const rows = await requestResult(tx.objectStore(MEMORY_STORE).getAll());
+        return rows.sort((a, b) => b.createdAt - a.createdAt);
+      }
+      const rows = [];
+      for (let i = 0; i < localStorage.length; i++) {
+        const key = localStorage.key(i);
+        if (key && key.startsWith('naina2027:memory:')) {
+          try { rows.push(JSON.parse(localStorage.getItem(key))); } catch (_) { /* skip damaged entry */ }
+        }
+      }
+      return rows.sort((a, b) => b.createdAt - a.createdAt);
+    }
+
+    async function clearAllMemories() {
+      if (db) {
+        const tx = db.transaction(MEMORY_STORE, 'readwrite');
+        await requestResult(tx.objectStore(MEMORY_STORE).clear());
+      } else {
+        const keys = [];
+        for (let i = 0; i < localStorage.length; i++) {
+          const key = localStorage.key(i);
+          if (key && key.startsWith('naina2027:memory:')) keys.push(key);
+        }
+        keys.forEach(key => localStorage.removeItem(key));
+      }
+    }
+
+    function digitsOnly(value) { return String(value || '').replace(/\D/g, ''); }
+
+    function chooseQuestion(previousId) {
+      const choices = questions.filter(q => q.id !== previousId);
+      const pool = choices.length ? choices : questions;
+      return pool[Math.floor(Math.random() * pool.length)];
+    }
+
+    async function setNewQuestion(animateSwap = false) {
+      const previousId = await getMeta('lastQuestionId');
+      currentQuestion = chooseQuestion(previousId);
+      await putMeta('lastQuestionId', currentQuestion.id);
+
+      if (animateSwap && shouldAnimate() && questionText.animate) {
+        await Promise.allSettled([
+          questionText.animate(
+            [{ opacity: 1, transform: 'translateY(0)' }, { opacity: 0, transform: 'translateY(-10px)' }],
+            { duration: 170, easing: 'ease-in', fill: 'forwards' }
+          ).finished,
+          questionEmoji.animate(
+            [{ opacity: 1, transform: 'scale(1) rotate(0deg)' }, { opacity: 0, transform: 'scale(.6) rotate(-25deg)' }],
+            { duration: 170, easing: 'ease-in', fill: 'forwards' }
+          ).finished
+        ]);
+      }
+
+      questionText.textContent = currentQuestion.text;
+      questionEmoji.textContent = currentQuestion.emoji;
+      answerInput.value = '';
+      savedNote.textContent = '';
+
+      if (animateSwap && shouldAnimate() && questionText.animate) {
+        questionText.animate(
+          [{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'translateY(0)' }],
+          { duration: 320, easing: 'cubic-bezier(.22, 1, .36, 1)', fill: 'forwards' }
+        );
+        questionEmoji.animate(
+          [{ opacity: 0, transform: 'scale(.45) rotate(25deg)' }, { opacity: 1, transform: 'scale(1.18) rotate(-6deg)' }, { opacity: 1, transform: 'scale(1) rotate(0deg)' }],
+          { duration: 420, easing: 'cubic-bezier(.22, 1.25, .36, 1)', fill: 'forwards' }
+        );
+      }
+    }
+
+    async function showMemories() {
+      const memories = await getMemories();
+      const prevCount = Number(memoryCount.textContent) || 0;
+      memoryCount.textContent = String(memories.length);
+      if (memories.length > prevCount && shouldAnimate()) {
+        memoryCount.classList.remove('bump');
+        void memoryCount.offsetWidth;
+        memoryCount.classList.add('bump');
+      }
+      memoryList.replaceChildren();
+      if (!memories.length) {
+        const empty = document.createElement('div');
+        empty.className = 'empty';
+        empty.textContent = 'Your first memory is waiting to be written. ♡';
+        memoryList.appendChild(empty);
+        return;
+      }
+      memories.slice(0, 30).forEach(memory => {
+        const item = document.createElement('article');
+        item.className = 'memory-item' + (memory.id === lastSavedId ? ' is-new' : '');
+        const q = document.createElement('div'); q.className = 'memory-q'; q.textContent = (memory.emoji || '💌') + ' ' + memory.question;
+        const a = document.createElement('div'); a.className = 'memory-a'; a.textContent = memory.answer;
+        const d = document.createElement('div'); d.className = 'memory-date'; d.textContent = new Date(memory.createdAt).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
+        item.append(q, a, d);
+        memoryList.appendChild(item);
+      });
+      if (memories.length > 30) {
+        const more = document.createElement('div'); more.className = 'empty'; more.textContent = 'Showing the latest 30 memories. Download them to keep the complete collection.';
+        memoryList.appendChild(more);
+      }
+      applySiblingIndexFallback(memoryList);
+      lastSavedId = null;
+    }
+
+    function showToast(message) {
+      toast.textContent = message;
+      showElement(toast);
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { hideElement(toast); }, 2600);
+    }
+
+    function launchConfetti() {
+      if (!shouldAnimate()) return;
+      const symbols = ['✦', '♡', '✧', '🎀', '💗', '✨'];
+      const colors = ['#ffd0e7', '#ffe6a8', '#d6c1ff', '#ffffff', '#ff9ecb'];
+      for (let i = 0; i < 40; i++) {
+        const piece = document.createElement('span');
+        piece.className = 'confetti';
+        piece.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        piece.style.left = Math.random() * 100 + 'vw';
+        piece.style.color = colors[Math.floor(Math.random() * colors.length)];
+        piece.style.fontSize = (11 + Math.random() * 13) + 'px';
+        piece.style.setProperty('--drift-x', ((Math.random() - 0.5) * 140) + 'px');
+        piece.style.animationDuration = (2.4 + Math.random() * 2.6) + 's';
+        piece.style.animationDelay = (Math.random() * .55) + 's';
+        document.body.appendChild(piece);
+        setTimeout(() => piece.remove(), 5800);
+      }
+    }
+
+    async function enterSite() {
+      await dbReady;
+      const visits = (Number(await getMeta('visitCount')) || 0) + 1;
+      await putMeta('visitCount', visits);
+      await putMeta('lastVisitAt', Date.now());
+      document.getElementById('visitCount').textContent = String(visits);
+
+      if (shouldAnimate()) {
+        bearWrap.classList.add('cheer');
+        await new Promise(r => setTimeout(r, 420));
+      }
+
+      await hideElement(gate);
+      showElement(content);
+      await setNewQuestion(false);
+      await showMemories();
+      launchFireworksShow();
+      launchConfetti();
+      content.scrollIntoView({ behavior: shouldAnimate() ? 'smooth' : 'auto', block: 'start' });
+    }
+
+    unlockForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      dateError.textContent = '';
+      const entered = digitsOnly(friendDate.value);
+      if (ACCEPTED_DATE_DIGITS.has(entered)) {
+        friendDate.blur();
+        await enterSite();
+      } else {
+        dateError.textContent = 'Not quite, bestie! Try our special date in DD/MM/YYYY format. 💗';
+        if (shouldAnimate()) {
+          gate.classList.remove('shake');
+          void gate.offsetWidth;
+          gate.classList.add('shake');
+        }
+        friendDate.focus();
+      }
+    });
+
+    friendDate.addEventListener('input', () => {
+      dateError.textContent = '';
+      bearWrap.classList.toggle('alert', friendDate.value.trim().length > 0);
+    });
+
+    document.getElementById('saveAnswer').addEventListener('click', async (event) => {
+      const answer = answerInput.value.trim();
+      if (!answer) { showToast('Write a little answer first, bestie. 💌'); answerInput.focus(); return; }
+      if (!currentQuestion) return;
+      const memory = {
+        id: (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2),
+        questionId: currentQuestion.id,
+        question: currentQuestion.text,
+        emoji: currentQuestion.emoji,
+        answer,
+        createdAt: Date.now()
+      };
+      try {
+        await addMemory(memory);
+        lastSavedId = memory.id;
+        answerInput.value = '';
+        savedNote.textContent = 'Saved in our little memory box. Keep this one forever! ♡';
+        spawnHeartBurstFrom(event.currentTarget);
+        await showMemories();
+        showToast('Memory saved successfully! 💝');
+      } catch (error) {
+        console.error(error);
+        showToast('Could not save this memory. Please check your browser storage settings.');
+      }
+    });
+
+    document.getElementById('nextQuestion').addEventListener('click', async () => {
+      await setNewQuestion(true);
+      showToast('A fresh question just for you! ✨');
+    });
+
+    document.getElementById('clearMemories').addEventListener('click', async () => {
+      const okay = window.confirm('Delete all saved answers from this browser? This cannot be undone.');
+      if (!okay) return;
+      await clearAllMemories();
+      await showMemories();
+      showToast('Memory box cleared.');
+    });
+
+    document.getElementById('exportMemories').addEventListener('click', async () => {
+      const memories = await getMemories();
+      if (!memories.length) { showToast('There are no saved memories to download yet.'); return; }
+      const data = {
+        title: "Naina's Friendship Memories · New Year 2027",
+        exportedAt: new Date().toISOString(),
+        memories: memories
+      };
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url; link.download = 'naina-friendship-memories-2027.json';
+      document.body.appendChild(link); link.click(); link.remove();
+      URL.revokeObjectURL(url);
+      showToast('Your memory file is ready. Keep it safe! 📮');
+    });
+  </script>
+</body>
+</html>

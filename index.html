@@ -294,6 +294,25 @@
     .date-input { text-align: center; font-weight: 700; letter-spacing: .08em; }
     .date-input::placeholder, .answer-input::placeholder, .field-input::placeholder { color: rgba(255,255,255,.5); font-weight: 400; letter-spacing: normal; }
     .date-input:focus, .answer-input:focus, .field-input:focus { border-color: #ffb9db; box-shadow: 0 0 0 4px rgba(255,158,203,.16); background: rgba(20,12,49,.58); }
+    .date-input-wrap { position: relative; }
+    .date-input-wrap .date-input { padding-right: 46px; }
+    .mask-toggle {
+      position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+      border: 0; background: rgba(255,255,255,.10); color: #ffeaf6;
+      width: 32px; height: 32px; border-radius: 10px; cursor: pointer; font-size: 14px;
+      display: grid; place-items: center; transition: background .18s ease;
+    }
+    .mask-toggle:hover { background: rgba(255,255,255,.22); }
+    .memory-search {
+      width: 100%; border: 1px solid rgba(255,255,255,.18); outline: none; border-radius: 12px;
+      background: rgba(20,12,49,.34); color: #fff; padding: 9px 13px; font: inherit; font-size: 13px;
+      margin: 0 0 12px; transition: border-color .2s ease, box-shadow .2s ease;
+    }
+    .memory-search::placeholder { color: rgba(255,255,255,.48); }
+    .memory-search:focus { border-color: #ffb9db; box-shadow: 0 0 0 3px rgba(255,158,203,.14); }
+    @media (prefers-reduced-motion: no-preference) {
+      .main-card:not([hidden]) { animation: heroFadeUp .36s var(--ease-smooth) both; }
+    }
 
     /* Buttons */
     .primary-btn, .secondary-btn, .text-btn, .icon-btn, .choice-btn {
@@ -656,13 +675,16 @@
       <p>Hamari friendship ki special date likho, phir poori surprise world khul jayegi. ✨</p>
       <form id="unlockForm" autocomplete="off">
         <label class="date-label" for="friendDate">OUR SPECIAL DATE</label>
-        <input id="friendDate" class="date-input" type="text" inputmode="numeric" placeholder="DD/MM/YYYY" maxlength="10" aria-describedby="dateHint dateError" />
+        <div class="date-input-wrap">
+          <input id="friendDate" class="date-input" type="text" inputmode="numeric" placeholder="DD/MM/YYYY" maxlength="10" autocomplete="off" data-lpignore="true" aria-describedby="dateHint dateError" />
+          <button id="toggleDateMask" class="mask-toggle" type="button" aria-label="Hide date while typing" title="Hide / Show date">👁</button>
+        </div>
         <div class="actions full">
           <button class="primary-btn" id="unlockBtn" type="submit">Open our world ✨</button>
         </div>
         <div id="dateError" class="error" role="alert"></div>
       </form>
-      <p class="hint" id="dateHint">Hint: Think of our special day — 10 April 2024. ♡</p>
+      <p class="hint" id="dateHint">Hint: Sirf hum dono ko pata hai — dil se yaad karke enter karo. ♡</p>
       <div class="small-actions">
         <button id="lockBackBtn" class="text-btn" type="button">← Back</button>
       </div>
@@ -800,6 +822,7 @@
           </div>
           <span aria-hidden="true" style="font-size:25px">💞</span>
         </div>
+        <input id="memorySearch" class="memory-search" type="search" placeholder="Search memories… 🔎" aria-label="Search saved memories" hidden />
         <div id="memoryList" class="memory-list">
           <div class="empty">Your first memory is waiting to be written. ♡</div>
         </div>
@@ -842,7 +865,7 @@
         </div>
         <div class="field">
           <label class="date-label" for="customDate">SECRET UNLOCK DATE (DD/MM/YYYY)</label>
-          <input id="customDate" class="field-input" type="text" inputmode="numeric" maxlength="10" placeholder="e.g. 10/04/2024" required />
+          <input id="customDate" class="field-input" type="text" inputmode="numeric" maxlength="10" placeholder="e.g. 15/08/2023" required />
         </div>
         <div class="field">
           <label class="date-label" for="customHint">HINT (OPTIONAL)</label>
@@ -864,14 +887,18 @@
 
   <script>
     /* ---------------------------------------------------------------
-       FRIENDSHIP WONDERLAND 2027 (v3 — Teddy Photo + Hinglish Story)
-       Default: Naina · 10/04/2024 (also accepts 10/4/2024)
-       Custom URLs: ?name=Friend&date=DD/MM/YYYY&hint=...
+       FRIENDSHIP WONDERLAND 2027 (v5 — Private Lock + Teddy Gallery)
+       Secret date is verified via SHA-256 hash (no plaintext date shown).
+       Custom URLs: ?name=Friend&k=<hash>&hint=...
        Storage: IndexedDB with localStorage fallback (device-local).
        --------------------------------------------------------------- */
     const DEFAULT_NAME = 'Naina';
-    const DEFAULT_DATE = '10/04/2024';
-    const DEFAULT_HINT = 'Hint: Think of our special day — 10 April 2024. ♡';
+    const DEFAULT_HINT = 'Hint: Sirf hum dono ko pata hai — dil se yaad karke enter karo. ♡';
+    const LOCK_SALT = 'naina-ny2027:';
+    const DEFAULT_DATE_HASHES = new Set([
+      'aeefa3965f4196cd454d9e98ffb6a32f82acaf268f9e954b72300c2af4ec5803',
+      '28eb5c953d8b9fe23ac67fb586c9ca3c6edbbdb423422ead86f124b6db1e47b5'
+    ]);
 
     function sanitizeText(raw, maxLen) {
       return String(raw || '').replace(/[\u0000-\u001F\u007F]/g, '').trim().slice(0, maxLen);
@@ -903,18 +930,44 @@
       return set;
     }
 
+    async function sha256Hex(text) {
+      const data = new TextEncoder().encode(text);
+      const buf = await crypto.subtle.digest('SHA-256', data);
+      return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
     const params = new URLSearchParams(window.location.search);
     const customNameParam = sanitizeText(params.get('name'), 28);
+    const customKeyHashParam = sanitizeText(params.get('k'), 64).toLowerCase();
     const customDateParam = sanitizeText(params.get('date'), 12);
     const customHintParam = sanitizeText(params.get('hint'), 100);
 
+    const hasCustomKey = /^[a-f0-9]{64}$/.test(customKeyHashParam);
+    const hasLegacyCustomDate = !hasCustomKey && customDateParam && digitsOnly(customDateParam).length >= 6;
+
     const FRIEND_NAME = customNameParam || DEFAULT_NAME;
-    const TARGET_DATE_RAW = customDateParam && digitsOnly(customDateParam).length >= 6 ? customDateParam : DEFAULT_DATE;
-    const ACCEPTED_DATE_DIGITS = normalizeDateDigits(TARGET_DATE_RAW);
     const HINT_TEXT = customHintParam
       ? 'Hint: ' + customHintParam
-      : (customDateParam ? 'Hint: Enter the special date in DD/MM/YYYY format. ♡' : DEFAULT_HINT);
-    const STORAGE_SCOPE = (FRIEND_NAME.toLowerCase().replace(/[^a-z0-9]/g, '') || 'friend') + '_' + digitsOnly(TARGET_DATE_RAW);
+      : ((hasCustomKey || hasLegacyCustomDate) ? 'Hint: Enter your special secret date in DD/MM/YYYY format. ♡' : DEFAULT_HINT);
+    const STORAGE_SCOPE = hasCustomKey
+      ? (FRIEND_NAME.toLowerCase().replace(/[^a-z0-9]/g, '') || 'friend') + '_' + customKeyHashParam.slice(0, 10)
+      : (hasLegacyCustomDate ? (FRIEND_NAME.toLowerCase().replace(/[^a-z0-9]/g, '') || 'friend') + '_' + digitsOnly(customDateParam).slice(-4) : 'default');
+
+    async function isUnlockDateValid(enteredRaw) {
+      const candidates = normalizeDateDigits(enteredRaw);
+      if (!candidates.size) return false;
+      if (hasLegacyCustomDate) {
+        const expected = normalizeDateDigits(customDateParam);
+        for (const c of candidates) { if (expected.has(c)) return true; }
+        return false;
+      }
+      const allowedHashes = hasCustomKey ? new Set([customKeyHashParam]) : DEFAULT_DATE_HASHES;
+      for (const c of candidates) {
+        const digest = await sha256Hex(LOCK_SALT + c);
+        if (allowedHashes.has(digest)) return true;
+      }
+      return false;
+    }
 
     const DB_NAME = 'FriendshipWonderland2027_' + STORAGE_SCOPE;
     const DB_VERSION = 1;
@@ -1023,7 +1076,7 @@
     document.getElementById('welcomeTitle').textContent = `${FRIEND_NAME}'s Friendship Wonderland 🧸`;
     document.getElementById('footerName').textContent = FRIEND_NAME;
     document.getElementById('dateHint').textContent = HINT_TEXT;
-    document.getElementById('friendDate').placeholder = `DD/MM/YYYY  ·  ${customDateParam || '10/04/2024'}`;
+    document.getElementById('friendDate').placeholder = 'DD/MM/YYYY';
     document.getElementById('totalQuestionsCount').textContent = String(questions.length);
 
     /* DOM refs */
@@ -1049,6 +1102,8 @@
     const answerInput = document.getElementById('answerInput');
     const savedNote = document.getElementById('savedNote');
     const memoryList = document.getElementById('memoryList');
+    const memorySearch = document.getElementById('memorySearch');
+    const toggleDateMask = document.getElementById('toggleDateMask');
     const memoryCount = document.getElementById('memoryCount');
     const seenCount = document.getElementById('seenCount');
     const toast = document.getElementById('toast');
@@ -1693,6 +1748,7 @@
     });
 
     /* Memory Box */
+    memorySearch.addEventListener('input', () => { showMemories(); });
     async function showMemories() {
       const memories = await getMemories();
       const prevCount = Number(memoryCount.textContent) || 0;
@@ -1700,6 +1756,15 @@
       if (memories.length > prevCount && shouldAnimate()) {
         memoryCount.classList.remove('bump'); void memoryCount.offsetWidth; memoryCount.classList.add('bump');
       }
+      memorySearch.hidden = memories.length < 4;
+      const query = memorySearch.value.trim().toLowerCase();
+      const visible = query
+        ? memories.filter(m =>
+            String(m.question || '').toLowerCase().includes(query) ||
+            String(m.answer || '').toLowerCase().includes(query) ||
+            String(m.mood || '').toLowerCase().includes(query)
+          )
+        : memories;
       memoryList.replaceChildren();
       if (!memories.length) {
         const empty = document.createElement('div');
@@ -1708,7 +1773,14 @@
         memoryList.appendChild(empty);
         return;
       }
-      memories.slice(0, 40).forEach(memory => {
+      if (!visible.length) {
+        const empty = document.createElement('div');
+        empty.className = 'empty';
+        empty.textContent = 'No memories match your search yet. ✨';
+        memoryList.appendChild(empty);
+        return;
+      }
+      visible.slice(0, 40).forEach(memory => {
         const item = document.createElement('article');
         item.className = 'memory-item' + (memory.id === lastSavedId ? ' is-new' : '');
         const q = document.createElement('div'); q.className = 'memory-q'; q.textContent = (memory.emoji || '💌') + ' ' + memory.question;
@@ -1746,12 +1818,28 @@
       lastSavedId = null;
     }
 
-    /* Unlock Form */
+    /* Show/Hide date mask toggle */
+    toggleDateMask.addEventListener('click', () => {
+      const isMasked = friendDate.type === 'password';
+      friendDate.type = isMasked ? 'text' : 'password';
+      toggleDateMask.textContent = isMasked ? '👁' : '🙈';
+      toggleDateMask.setAttribute('aria-label', isMasked ? 'Hide date while typing' : 'Show date while typing');
+    });
+
+    /* Unlock Form (SHA-256 verified, zero plaintext date leaks) */
+    let unlockAttempts = 0;
+    const wrongMessages = [
+      'Oops! Ye date match nahi hui — dobara socho, bestie! 🙈',
+      'Nope! Hint: Woh din jab humari dosti shuru hui thi… 💭',
+      'Itni jaldi haar mat maano! DD/MM/YYYY mein ek aur try karo. 💗',
+      'Teddy bol raha hai: dil se yaad karo, zaroor mil jayegi! 🧸'
+    ];
     document.getElementById('unlockForm').addEventListener('submit', async (event) => {
       event.preventDefault();
       dateError.textContent = '';
-      const entered = digitsOnly(friendDate.value);
-      if (ACCEPTED_DATE_DIGITS.has(entered)) {
+      const valid = await isUnlockDateValid(friendDate.value);
+      if (valid) {
+        unlockAttempts = 0;
         friendDate.blur();
         await dbReady;
         const visits = (Number(await getMeta('visitCount')) || 0) + 1;
@@ -1771,7 +1859,9 @@
         launchFireworksShow();
         launchConfetti();
       } else {
-        dateError.textContent = 'Date match nahi hui! Ek baar phir DD/MM/YYYY format mein try karo.\u00a0💗';
+        const msg = wrongMessages[unlockAttempts % wrongMessages.length];
+        unlockAttempts++;
+        dateError.textContent = `${msg} (Try #${unlockAttempts})`;
         if (shouldAnimate()) {
           steps.lock.classList.remove('shake'); void steps.lock.offsetWidth; steps.lock.classList.add('shake');
         }
@@ -1792,7 +1882,7 @@
             mood: 'Starter Note',
             emoji: '🧸',
             question: 'Special Day · Where it all started',
-            answer: `${TARGET_DATE_RAW} — Jahan se ye cute friendship journey start hui. Thank you for being in my corner, ${FRIEND_NAME}! 💗`,
+            answer: `Woh special din — jahan se ye cute friendship journey start hui. Thank you for being in my corner, ${FRIEND_NAME}! 💗`,
             createdAt: now - 3000
           },
           {
@@ -1865,7 +1955,7 @@
     document.getElementById('clearMemories').addEventListener('click', async () => {
       if (!window.confirm('Delete all saved answers from this browser? This cannot be undone.')) return;
       await clearAllMemories();
-      savedNote.textContent = ''; sceneNote.textContent = '';
+      savedNote.textContent = ''; sceneNote.textContent = ''; memorySearch.value = '';
       await showMemories();
       showToast('Memory box cleared.');
     });
@@ -1902,21 +1992,37 @@
     customDialog.addEventListener('cancel', (event) => { event.preventDefault(); closeTopLayer(customDialog); });
     setupLightDismiss(customDialog);
 
-    customForm.addEventListener('submit', (event) => {
+    const customDateInput = document.getElementById('customDate');
+    customDateInput.addEventListener('input', (event) => {
+      let v = digitsOnly(event.target.value).slice(0, 8);
+      if (v.length > 4) v = v.slice(0, 2) + '/' + v.slice(2, 4) + '/' + v.slice(4);
+      else if (v.length > 2) v = v.slice(0, 2) + '/' + v.slice(2);
+      event.target.value = v;
+    });
+    customForm.addEventListener('submit', async (event) => {
       event.preventDefault();
       const name = sanitizeText(document.getElementById('customName').value, 28);
-      const dateRaw = sanitizeText(document.getElementById('customDate').value, 12);
+      const dateRaw = sanitizeText(customDateInput.value, 12);
       const hint = sanitizeText(document.getElementById('customHint').value, 90);
-      if (!name || digitsOnly(dateRaw).length < 6) { showToast('Please enter a name and valid DD/MM/YYYY date. 💌'); return; }
+      const normalized = digitsOnly(dateRaw);
+      if (!name || normalized.length < 6) { showToast('Please enter a name and valid DD/MM/YYYY date. 💌'); return; }
       const url = new URL(window.location.href);
       url.search = '';
       url.searchParams.set('name', name);
-      url.searchParams.set('date', dateRaw);
+      if (crypto.subtle) {
+        const parts = dateRaw.split(/[^0-9]+/).filter(Boolean);
+        const canonical = parts.length === 3
+          ? parts[0].padStart(2, '0') + parts[1].padStart(2, '0') + parts[2]
+          : normalized;
+        url.searchParams.set('k', await sha256Hex(LOCK_SALT + canonical));
+      } else {
+        url.searchParams.set('date', dateRaw);
+      }
       if (hint) url.searchParams.set('hint', hint);
       latestCustomUrl = url.toString();
       generatedUrlText.textContent = latestCustomUrl;
       customResult.hidden = false;
-      showToast('Your custom surprise link is ready! ✨');
+      showToast('Your private custom link is ready! ✨');
     });
     document.getElementById('copyCustomLink').addEventListener('click', async () => {
       if (!latestCustomUrl) return;

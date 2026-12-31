@@ -10,7 +10,7 @@ An animated, dreamy New Year 2027 Hinglish friendship surprise website — made 
 - **Hinglish Entry Story Flow**:
   - `"Naina… kya tum meri dost banogi ki nahi? 🥺"` (`YES, bilkul! 💖` / `NO 🙈`)
   - Gentle `"Sach mein NO? 🥺"` retry prompt + sweet exit screen
-  - Auto-formatting `DD/MM/YYYY` unlock gate (`10/04/2024` or `10/4/2024` accepted)
+  - Auto-formatting `DD/MM/YYYY` unlock gate verified with a SHA-256 hash (plus show/hide mask toggle and spoiler-free hint)
 - **Live New Year 2027 Countdown** ticking down to midnight with automatic celebration fireworks!
 - **Two Switchable Modes**:
   1. **📖 Story Journey (10 Scenes)**: Shuffled 10-scene Hinglish friendship journey with choice rounds, progress bar, zero-bug replay, double-click transition guard, and auto-save to Memory Box.
@@ -20,7 +20,7 @@ An animated, dreamy New Year 2027 Hinglish friendship surprise website — made 
 - **3D Flip 2027 Wish Card** (16 wishes) & **Compliment Jar** (18 sweet reminders)
 - **Tap-Anywhere Fireworks** with shimmer rings, aurora orbs, twinkling stars, and 3 shooting stars
 - **Local Memory Box (`📮 Memory vault` quick jump)**: IndexedDB (with `localStorage` fallback), **Copy**, smooth animated **Delete**, **Download JSON**, and **Clear all**
-- **Make It Yours (`?name=...&date=...&hint=...`)** + **Share** button + **Pause / Play motion** toggle
+- **Make It Yours (`?name=...&k=<hash>&hint=...`)** + **Share** button + **Pause / Play motion** toggle
 
 ## Privacy Note
 Saved answers stay locally in the visitor's own browser storage — nothing is sent to any external server.

@@ -1297,6 +1297,7 @@
     let isRenderingScene = false;
     const secretNoteDialog = document.getElementById('secretNoteDialog');
     const timelineDialog = document.getElementById('timelineDialog');
+    const photoDialog = document.getElementById('photoDialog');
     let currentChoice = '';
     let currentQuestion = null;
     let activeMood = 'all';
@@ -1388,7 +1389,7 @@
       dialog.close();
     }
 
-    /* Live Countdown to Jan 1, 2027 */
+    /* Live Countdown to Jan 1, 2027 (invoked after fireworks vars initialize below!) */
     const countdownLabel = document.getElementById('countdownLabel');
     const countdownDigits = document.getElementById('countdownDigits');
     const target2027 = new Date(2027, 0, 1, 0, 0, 0).getTime();
@@ -1410,8 +1411,6 @@
       countdownLabel.textContent = 'Countdown to 2027';
       countdownDigits.textContent = days > 0 ? `${days}d ${pad(hrs)}h ${pad(mins)}m ${pad(secs)}s` : `${pad(hrs)}:${pad(mins)}:${pad(secs)}`;
     }
-    updateCountdown();
-    setInterval(updateCountdown, 1000);
 
     /* Motion Toggle */
     motionToggle.addEventListener('click', () => {
@@ -1427,9 +1426,10 @@
     });
 
     /* Canvas Fireworks */
-    const fxCtx = fxCanvas.getContext('2d');
+    const fxCtx = fxCanvas ? fxCanvas.getContext('2d') : null;
     let fxParticles = [], fxRings = [], fxRafId = null;
     function resizeFxCanvas() {
+      if (!fxCtx) return;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       fxCanvas.width = Math.floor(window.innerWidth * dpr);
       fxCanvas.height = Math.floor(window.innerHeight * dpr);
@@ -1439,7 +1439,7 @@
     window.addEventListener('resize', resizeFxCanvas);
 
     function spawnBurst(x, y, count = 34) {
-      if (!shouldAnimate()) return;
+      if (!fxCtx || !shouldAnimate()) return;
       const palette = ['#ffd4ea', '#ffe6a3', '#d5bfff', '#ffffff', '#ff8bc4', '#b8f0ff'];
       fxRings.push({ x, y, r: 4, maxR: 48 + Math.random() * 24, alpha: 0.7, color: palette[Math.floor(Math.random() * palette.length)] });
       for (let i = 0; i < count; i++) {
@@ -1454,6 +1454,7 @@
       if (!fxRafId) fxRafId = requestAnimationFrame(tickFireworks);
     }
     function tickFireworks() {
+      if (!fxCtx) return;
       fxCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
       if (!shouldAnimate()) { stopFireworks(); return; }
       fxRings = fxRings.filter(r => r.alpha > 0.02);
@@ -1474,10 +1475,10 @@
     function stopFireworks() {
       fxParticles = []; fxRings = [];
       if (fxRafId) { cancelAnimationFrame(fxRafId); fxRafId = null; }
-      fxCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      if (fxCtx) fxCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
     }
     function launchFireworksShow() {
-      if (!shouldAnimate()) return;
+      if (!fxCtx || !shouldAnimate()) return;
       const w = window.innerWidth, h = window.innerHeight;
       spawnBurst(w * 0.24, h * 0.24, 34);
       setTimeout(() => shouldAnimate() && spawnBurst(w * 0.76, h * 0.20, 38), 260);
@@ -1485,9 +1486,13 @@
       setTimeout(() => shouldAnimate() && spawnBurst(w * 0.34, h * 0.32, 28), 900);
     }
 
+    /* Start countdown AFTER fireworks engine is initialized */
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
     /* Click/tap open night sky for mini firework */
     document.addEventListener('pointerdown', (event) => {
-      if (customDialog.open || secretNoteDialog.open || timelineDialog.open || (typeof photoDialog !== "undefined" && photoDialog.open)) return;
+      if (customDialog.open || secretNoteDialog.open || timelineDialog.open || (photoDialog && photoDialog.open)) return;
       if (event.target.closest('button, input, textarea, a, label, dialog, .glass-card, .flip-card')) return;
       spawnBurst(event.clientX, event.clientY, 24);
     });
@@ -2086,7 +2091,6 @@
     }
 
     /* Real Photo Gallery Lightbox */
-    const photoDialog = document.getElementById('photoDialog');
     const lightboxImg = document.getElementById('lightboxImg');
     const lightboxCap = document.getElementById('lightboxCap');
     const photoDialogTitle = document.getElementById('photoDialogTitle');
